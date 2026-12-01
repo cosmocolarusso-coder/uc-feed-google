@@ -74,6 +74,7 @@ ESPORTA = '''{ products(query: "status:active") { edges { node {
   sped: metafield(namespace: "uc_scheda", key: "profilo_sped") { value }
   media(first: 40) { edges { node { alt preview { image { url width height } } } } }
   variants { edges { node { id sku price compareAtPrice inventoryQuantity inventoryPolicy barcode image { url width height } selectedOptions { value }
+    gv: metafield(namespace: "uc_scheda", key: "giorni_consegna") { value }
     %s
     inventoryItem { measurement { weight { value unit } } } } } }
 } } } }''' % ' '.join(f'cp_{l}: contextualPricing(context: {{country: {c}}}) {{ price {{ amount }} compareAtPrice {{ amount }} }}' for l, c in PAESE.items())
@@ -266,7 +267,8 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
     if (v.get('inventoryQuantity') or 0) > 0:
         disp, data_disp = 'in_stock', None
     elif v.get('inventoryPolicy') == 'CONTINUE':
-        giorni = int(float((p.get('giorni') or {}).get('value') or GIORNI_SU_ORDINAZIONE))
+        # [CHG-1247] giorni della variante (rubinetti: cromo 10, altre finiture 45) prima di quelli del prodotto
+        giorni = int(float((v.get('gv') or {}).get('value') or (p.get('giorni') or {}).get('value') or GIORNI_SU_ORDINAZIONE))
         disp, data_disp = 'backorder', (oggi + datetime.timedelta(days=giorni)).strftime('%Y-%m-%dT00:00+01:00')
     else:
         disp, data_disp = 'out_of_stock', None
