@@ -18,7 +18,7 @@ non cambiano le campagne; per i prodotti nuovi la categoria Google si ricava dal
 Uso:  python3 -I feed_shopify.py percorsi   salva i percorsi dai feed pubblicati di oggi
       python3 -I feed_shopify.py            scrive out/shopify/feed[-meta]-<l>.xml.gz e il confronto
       python3 -I feed_shopify.py --lingue it,en"""
-import argparse, datetime, gzip, html, json, os, re, subprocess, sys, time, pathlib
+import argparse, datetime, gzip, hashlib, html, io, json, os, re, shutil, subprocess, sys, time, pathlib
 from concurrent.futures import ThreadPoolExecutor
 from xml.sax.saxutils import escape
 
@@ -28,6 +28,14 @@ from catalogo_configuratori import Shopify  # noqa: E402
 from genera_feed import categoria_google, pulisci_brand, spazi, testo, GIACENZA_MAX, GIORNI_SU_ORDINAZIONE, LINGUE  # noqa: E402
 
 OUT = QUI / 'out' / 'shopify'
+# [CHG-1221] foto del feed rifatte (almeno 500×500 px: Merchant Center non approva le più piccole dal 31/01/2027):
+# pubblicate su Pages in out/foto-feed, conservate tra un giro e l'altro in stato/foto-feed (cache di GitHub Actions).
+FOTO_OUT = QUI / 'out' / 'foto-feed'
+FOTO_CACHE = QUI / 'stato' / 'foto-feed'
+FOTO_MIN = 500
+DIM = {}          # url foto → (larghezza, altezza), dall'esportazione
+FOTO_FATTE = {}   # url foto originale → url della copia rifatta (o None se non si è potuta rifare)
+CONTA_FOTO = {'scambiate': 0, 'rifatte': 0, 'non_rifatte': 0}
 SEED = QUI / 'seed'
 PAGES = 'https://cosmocolarusso-coder.github.io/uc-feed-google/'
 LOCALE = {'en': 'en', 'fr': 'fr', 'de': 'de', 'es': 'es'}
@@ -64,8 +72,8 @@ ESPORTA = '''{ products(query: "status:active") { edges { node {
   mq: metafield(namespace: "uc_scheda", key: "mq_confezione") { value }
   giorni: metafield(namespace: "uc_scheda", key: "giorni_consegna") { value }
   sped: metafield(namespace: "uc_scheda", key: "profilo_sped") { value }
-  media(first: 40) { edges { node { alt preview { image { url } } } } }
-  variants { edges { node { id sku price compareAtPrice inventoryQuantity inventoryPolicy barcode image { url } selectedOptions { value }
+  media(first: 40) { edges { node { alt preview { image { url width height } } } } }
+  variants { edges { node { id sku price compareAtPrice inventoryQuantity inventoryPolicy barcode image { url width height } selectedOptions { value }
     %s
     inventoryItem { measurement { weight { value unit } } } } } }
 } } } }''' % ' '.join(f'cp_{l}: contextualPricing(context: {{country: {c}}}) {{ price {{ amount }} compareAtPrice {{ amount }} }}' for l, c in PAESE.items())
@@ -95,8 +103,14 @@ def esporta(sp):
             prod[x['id']] = x
         elif 'sku' in x:
             prod[x['__parentId']]['_var'].append(x)
+            vi = x.get('image') or {}
+            if vi.get('url') and vi.get('width'):
+                DIM[vi['url'].split('?')[0]] = (vi['width'], vi['height'])
         elif 'preview' in x:
-            u = ((x.get('preview') or {}).get('image') or {}).get('url')
+            im = (x.get('preview') or {}).get('image') or {}
+            u = im.get('url')
+            if u and im.get('width'):
+                DIM[u.split('?')[0]] = (im['width'], im['height'])
             # [CHG-1100.4] i campioni colore (alt «Campione colore: …», pallini della scheda) non sono foto del prodotto
             if u and not (x.get('alt') or '').startswith('Campione colore'):
                 prod[x['__parentId']]['_media'].append(u)
@@ -164,6 +178,65 @@ def codice(sku, perc):
     return sku
 
 
+def piccola(u):
+    d = DIM.get(u)
+    return bool(d) and min(d) < FOTO_MIN
+
+
+def rifai(u):
+    """Copia della foto di almeno 500×500 px: si aggiunge un bordo bianco attorno (niente ingrandimento) se il lato
+    lungo arriva a 500; se entrambi i lati sono più corti si ingrandisce solo quanto basta perché il lato lungo
+    arrivi a 500, poi il bordo. Ritorna l'url su Pages, o None se la foto non si scarica o non si apre."""
+    if u in FOTO_FATTE:
+        return FOTO_FATTE[u]
+    nome = hashlib.sha1(u.encode()).hexdigest()[:20] + '.jpg'
+    dest = FOTO_CACHE / nome
+    if not dest.exists():
+        try:
+            from PIL import Image
+            dati = subprocess.run(['curl', '-sfL', '--max-time', '60', u], capture_output=True, check=True).stdout
+            im = Image.open(io.BytesIO(dati))
+            im.load()
+            if im.mode in ('RGBA', 'LA', 'P'):
+                im = im.convert('RGBA')
+                fondo = Image.new('RGBA', im.size, (255, 255, 255, 255))
+                im = Image.alpha_composite(fondo, im)
+            im = im.convert('RGB')
+            w, h = im.size
+            k = max(1.0, FOTO_MIN / max(w, h))
+            if k > 1:
+                im = im.resize((round(w * k), round(h * k)), Image.LANCZOS)
+                w, h = im.size
+            tela = Image.new('RGB', (max(w, FOTO_MIN), max(h, FOTO_MIN)), (255, 255, 255))
+            tela.paste(im, ((tela.width - w) // 2, (tela.height - h) // 2))
+            FOTO_CACHE.mkdir(parents=True, exist_ok=True)
+            tela.save(dest, 'JPEG', quality=90)
+        except Exception as e:   # foto che non si scarica o non si apre: resta l'originale
+            log('foto non rifatta', u, type(e).__name__)
+            FOTO_FATTE[u] = None
+            return None
+    FOTO_OUT.mkdir(parents=True, exist_ok=True)
+    if not (FOTO_OUT / nome).exists():
+        shutil.copy2(dest, FOTO_OUT / nome)
+    FOTO_FATTE[u] = PAGES + 'foto-feed/' + nome
+    return FOTO_FATTE[u]
+
+
+def foto_feed(img, conta):
+    """[CHG-1221] Prima foto del feed di almeno 500×500 px: se la principale è più piccola e il lato lungo arriva a 500
+    si rifà con il bordo; se no si usa un'altra foto del prodotto abbastanza grande; se non c'è si rifà ingrandita."""
+    if not img or not piccola(img[0]):
+        return img
+    if max(DIM[img[0]]) < FOTO_MIN:
+        altra = next((u for u in img[1:] if u in DIM and not piccola(u)), None)
+        if altra:
+            if conta: CONTA_FOTO['scambiate'] += 1
+            return [altra] + [u for u in img if u != altra]
+    nuova = rifai(img[0])
+    if conta: CONTA_FOTO['rifatte' if nuova else 'non_rifatte'] += 1
+    return [nuova] + img if nuova else img
+
+
 def escluso(p, v):
     if not v:
         return 'senza codice'
@@ -209,6 +282,7 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
         link += '?variant=' + v['id'].split('/')[-1]
         vi = ((v.get('image') or {}).get('url') or '').split('?')[0]
         if vi: img = [vi] + [u for u in img if u != vi]
+    img = foto_feed(img, l == 'it')
     c = [('g:id', cod), ('g:title', titolo[:150]), ('g:description', (descr or titolo)[:5000]),
          ('g:link', link), ('g:image_link', img[0])]
     if gruppo:
@@ -340,6 +414,8 @@ def main():
         scrivi(l, items)
         rapporto['lingue'][l] = {'item': len(items), 'esclusi': motivi, 'confronto': confronta(l)}
         log(l, len(items), 'item;', json.dumps({k: v for k, v in rapporto['lingue'][l]['confronto'].items() if not k.startswith('esempi')}))
+    rapporto['foto_feed'] = dict(CONTA_FOTO, cartella=len(list(FOTO_OUT.glob('*.jpg'))) if FOTO_OUT.exists() else 0)
+    log('foto del feed (it):', rapporto['foto_feed'])
     (OUT / 'rapporto.json').write_text(json.dumps(rapporto, ensure_ascii=False, indent=1))
     log('rapporto in', OUT / 'rapporto.json')
 
