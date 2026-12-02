@@ -53,6 +53,36 @@ except (OSError, ValueError):
     SPED = None
 
 
+# [CHG-1284.8] chiusura per ferie 20/12/2026–6/1/2027 (titolare 02/12: Merchant Center «dal nostro feed, in automatico»):
+# - su ordinazione: la data di disponibilità salta i giorni di chiusura;
+# - dal 19/12 al 6/1 ogni prodotto dichiara a Google i tempi di gestione fino alla riapertura (giorni lavorativi fino al 7/1
+#   più i 3 di preparazione come sul sito, UC_PRONTA), così Shopping non promette consegne durante la pausa. Dopo il 6/1 sparisce da sé.
+CHIUSURE = [(datetime.date(2026, 12, 20), datetime.date(2027, 1, 6))]
+PREPARAZIONE = 3
+
+
+def data_con_chiusura(oggi, giorni):
+    d = oggi + datetime.timedelta(days=giorni)
+    for a, b in CHIUSURE:
+        if a <= oggi <= b:
+            d = b + datetime.timedelta(days=1 + giorni)
+        elif oggi < a <= d:
+            d += datetime.timedelta(days=(b - a).days + 1)
+    return d
+
+
+def gestione_chiusura(oggi):
+    for a, b in CHIUSURE:
+        if a - datetime.timedelta(days=1) <= oggi <= b:
+            g, d = 0, oggi
+            while d < b + datetime.timedelta(days=1):
+                d += datetime.timedelta(days=1)
+                if d.weekday() < 5:   # Google conta i giorni lavorativi del calendario: la pausa va contata
+                    g += 1
+            return g + PREPARAZIONE, g + PREPARAZIONE + 2
+    return None
+
+
 def costo_sped(profilo, paese, kg, prezzo):
     """Spedizione di UN pezzo: per ogni zona del profilo che copre il paese la tariffa più bassa che vale (come il
     carrello); se il paese è diviso in più zone (province) la più alta, per non dichiarare meno del vero."""
@@ -269,7 +299,7 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
     elif v.get('inventoryPolicy') == 'CONTINUE':
         # [CHG-1247] giorni della variante (rubinetti: cromo 10, altre finiture 45) prima di quelli del prodotto
         giorni = int(float((v.get('gv') or {}).get('value') or (p.get('giorni') or {}).get('value') or GIORNI_SU_ORDINAZIONE))
-        disp, data_disp = 'backorder', (oggi + datetime.timedelta(days=giorni)).strftime('%Y-%m-%dT00:00+01:00')
+        disp, data_disp = 'backorder', data_con_chiusura(oggi, giorni).strftime('%Y-%m-%dT00:00+01:00')   # [CHG-1284.8] salta la chiusura per ferie
     else:
         disp, data_disp = 'out_of_stock', None
     cod = codice(v['sku'], perc)
@@ -292,6 +322,9 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
         if fin: c.append(('g:color', fin[:100]))
     c += [('g:additional_image_link', i) for i in img[1:11]]
     c += [('g:condition', 'new'), ('g:availability', disp)]
+    gest = gestione_chiusura(oggi)   # [CHG-1284.8] dal 19/12 al 6/1: tempi di gestione fino alla riapertura
+    if gest:
+        c += [('g:min_handling_time', str(gest[0])), ('g:max_handling_time', str(gest[1]))]
     if data_disp:
         c.append(('g:availability_date', data_disp))
     if barrato > prezzo + 0.009:
