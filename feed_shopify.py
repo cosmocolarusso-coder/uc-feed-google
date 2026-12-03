@@ -314,6 +314,8 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
         link += '?variant=' + v['id'].split('/')[-1]
         vi = ((v.get('image') or {}).get('url') or '').split('?')[0]
         if vi: img = [vi] + [u for u in img if u != vi]
+    elif len(p.get('_var') or []) > 1:   # [CHG-1288] scheda con più varianti: il link apre la variante del prezzo del feed
+        link += '?variant=' + v['id'].split('/')[-1]   # (prima apriva la prima variante: 1.137 prezzi diversi dalla pagina)
     img = foto_feed(img, l == 'it')
     c = [('g:id', cod), ('g:title', titolo[:150]), ('g:description', (descr or titolo)[:5000]),
          ('g:link', link), ('g:image_link', img[0])]
