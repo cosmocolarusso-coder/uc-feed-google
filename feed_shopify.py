@@ -436,6 +436,9 @@ def main():
             elif (p.get('vendor') or '').strip().lower() == 'hatria':   # [CHG-1292] Hatria: un item per colore, gruppo = scheda
                 vv = [x for x in p['_var'] if x.get('sku') and not re.search(r'[_-]sample$', x['sku'], re.I)]
                 coda += [(p, x, 'HAT-' + p['id'].split('/')[-1]) for x in vv]
+            elif 'uc-unito-raimondi-2026-12-03' in p.get('tags', []):   # [CHG-1297] Raimondi unite (CHG-1292.5): un item per misura, gruppo = scheda
+                vv = [x for x in p['_var'] if x.get('sku') and not re.search(r'[_-]sample$', x['sku'], re.I)]
+                coda += [(p, x, 'RAI-' + p['id'].split('/')[-1]) for x in vv]
             else:
                 coda.append((p, variante(p), None))
         for p, v, gruppo in coda:
