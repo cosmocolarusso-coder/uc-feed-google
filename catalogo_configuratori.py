@@ -370,6 +370,8 @@ def num(x):
 
 
 OPZ_FINITURA = 'Finitura'
+# [CHG-1135.21] finiture Bellosta nel configuratore: cromo, nickel spazzolato, nero opaco, bianco opaco, dorato spazzolato, rame opaco, gun metal spazzolato opaco
+BEL_PRINCIPALI = {'01', '35', '67', '66', '75', '68', 'E3'}
 
 
 def finiture_unite(p):
@@ -387,7 +389,13 @@ def righe_prodotto(p, lingua, tradotti, nome_it=False):
         r = riga(p, lingua, tradotti, nome_it)
         return [r] if r else []
     out = []
-    for v in p['_var']:
+    variabili = p['_var']
+    if p.get('vendor') == 'Bellosta':
+        # [CHG-1135.21] titolare 03/12 «Finiture principali»: per Bellosta (fino a 45 finiture a modello) nel configuratore solo cromo
+        # + una finitura per famiglia; le altre si scelgono nella scheda. Se il modello non ne ha nessuna, la sua prima finitura.
+        princ = [v for v in variabili if (v.get('sku') or '')[:3].rstrip('-').upper() in BEL_PRINCIPALI]
+        variabili = princ or variabili[:1]
+    for v in variabili:
         if re.search(r'_sample$', v.get('sku') or '', re.I) or not v['availableForSale'] or num(v['price']) <= 0:
             continue
         val = next((x['value'] for x in v.get('selectedOptions') or [] if x['name'] == OPZ_FINITURA), None)
