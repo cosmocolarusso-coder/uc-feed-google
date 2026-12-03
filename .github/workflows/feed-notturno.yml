@@ -73,9 +73,9 @@ jobs:
       # Pillow per misurare le foto del configuratore pavimenti (configuratore.py)
       - run: pip install --quiet "pillow==13.0.0"   # versione fissata: niente aggiornamenti non verificati
       - name: Genera i feed
+        # [CHG-1313] SA-11 (audit 03/12): niente più chiavi Storeden nel workflow (Storeden violato il 23/11, secret eliminati
+        # con CHG-1088.2). Con 5 lingue da Shopify il passo esce subito; senza chiavi genera_feed.py si fermerebbe comunque.
         env:
-          STOREDEN_KEY: ${{ secrets.STOREDEN_KEY }}
-          STOREDEN_EXCHANGE: ${{ secrets.STOREDEN_EXCHANGE }}
           MAX_CHIAMATE: ${{ inputs.max_chiamate || '90000' }}
           MAX_IMMAGINI: '10000'
         # [CHG-1000] Con tutte e 5 le lingue da Shopify (passaggio del 21/11/2026) Storeden non serve più: se il giro
