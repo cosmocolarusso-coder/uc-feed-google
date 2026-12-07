@@ -102,9 +102,11 @@ ESPORTA = '''{ products(query: "status:active") { edges { node {
   mq: metafield(namespace: "uc_scheda", key: "mq_confezione") { value }
   giorni: metafield(namespace: "uc_scheda", key: "giorni_consegna") { value }
   sped: metafield(namespace: "uc_scheda", key: "profilo_sped") { value }
+  gf: metafield(namespace: "uc_scheda", key: "giacenza_fornitore") { value }
   media(first: 40) { edges { node { alt preview { image { url width height } } } } }
   variants { edges { node { id sku price compareAtPrice inventoryQuantity inventoryPolicy barcode image { url width height } selectedOptions { value }
     gv: metafield(namespace: "uc_scheda", key: "giorni_consegna") { value }
+    propria: metafield(namespace: "uc_fornitore", key: "propria") { value }
     %s
     inventoryItem { measurement { weight { value unit } } } } } }
 } } } }''' % ' '.join(f'cp_{l}: contextualPricing(context: {{country: {c}}}) {{ price {{ amount }} compareAtPrice {{ amount }} }}' for l, c in PAESE.items())
@@ -294,9 +296,12 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
     if cp and float((cp.get('price') or {}).get('amount') or 0) > 0:   # [CHG-1084] prezzo del paese
         prezzo, barrato = float(cp['price']['amount']), float((cp.get('compareAtPrice') or {}).get('amount') or 0)
     # merce in magazzino prima di «su ordinazione», come il feed di oggi (giacenza > 0 = in_stock)
-    if (v.get('inventoryQuantity') or 0) > 0:
+    # [CHG-1408.5] merce solo nel deposito centrale (giacenza del fornitore, scelta del titolare 07/12): su ordinazione con la
+    # data di consegna, come la scheda; in_stock solo coi pezzi nei nostri magazzini (uc_fornitore.propria)
+    deposito = (p.get('gf') or {}).get('value') == 'true' and int(float((v.get('propria') or {}).get('value') or 0)) <= 0
+    if (v.get('inventoryQuantity') or 0) > 0 and not deposito:
         disp, data_disp = 'in_stock', None
-    elif v.get('inventoryPolicy') == 'CONTINUE':
+    elif v.get('inventoryPolicy') == 'CONTINUE' or deposito and (v.get('inventoryQuantity') or 0) > 0:
         # [CHG-1247] giorni della variante (rubinetti: cromo 10, altre finiture 45) prima di quelli del prodotto
         giorni = int(float((v.get('gv') or {}).get('value') or (p.get('giorni') or {}).get('value') or GIORNI_SU_ORDINAZIONE))
         disp, data_disp = 'backorder', data_con_chiusura(oggi, giorni).strftime('%Y-%m-%dT00:00+01:00')   # [CHG-1284.8] salta la chiusura per ferie
