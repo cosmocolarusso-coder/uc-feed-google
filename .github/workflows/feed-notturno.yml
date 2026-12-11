@@ -101,8 +101,11 @@ jobs:
           for l in $(echo "$L" | tr ',' ' '); do
             cp "out/shopify/feed-$l.xml.gz" "out/feed-$l.xml.gz"
             cp "out/shopify/feed-meta-$l.xml.gz" "out/feed-meta-$l.xml.gz"
-            echo "feed-$l e feed-meta-$l da Shopify"
+            cp "out/shopify/feed-chatgpt-$l.csv.gz" "out/feed-chatgpt-$l.csv.gz"   # [CHG-1424] feed per ChatGPT Ads
+            echo "feed-$l, feed-meta-$l e feed-chatgpt-$l da Shopify"
           done
+          # [CHG-1424] il CSV non compresso solo per l'italiano (235 MB: cinque lingue supererebbero il limite di 1 GB di Pages)
+          if [ -f out/shopify/feed-chatgpt-it.csv ]; then cp out/shopify/feed-chatgpt-it.csv out/feed-chatgpt-it.csv; fi
       - uses: actions/cache/save@v6
         if: always() && hashFiles('stato/stato.json.gz') != ''
         with:

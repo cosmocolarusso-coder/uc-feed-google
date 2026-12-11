@@ -17,7 +17,8 @@ non cambiano le campagne; per i prodotti nuovi la categoria Google si ricava dal
 
 Uso:  python3 -I feed_shopify.py percorsi   salva i percorsi dai feed pubblicati di oggi
       python3 -I feed_shopify.py            scrive out/shopify/feed[-meta]-<l>.xml.gz e il confronto
-      python3 -I feed_shopify.py --lingue it,en"""
+      python3 -I feed_shopify.py --lingue it,en
+      python3 -I feed_shopify.py chatgpt    rifà solo out/shopify/feed-chatgpt-<l>.csv dai feed già scritti"""
 import argparse, datetime, gzip, hashlib, html, io, json, os, re, shutil, subprocess, sys, time, pathlib
 from concurrent.futures import ThreadPoolExecutor
 from xml.sax.saxutils import escape
@@ -369,6 +370,61 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
     return f'<item><!--q:{q}-->' + ''.join(f'<{k}>{x if k == "g:shipping" else escape(str(x))}</{k}>' for k, x in c) + '</item>\n', None
 
 
+# [CHG-1424] Feed per ChatGPT Ads (ads.openai.com → Feed di prodotti → «Usa un URL ospitato»): CSV UTF-8 con le colonne di
+# OpenAI (developers.openai.com/commerce/specs/file-upload/products), ricavato dagli stessi item del feed Google, così
+# codici, prezzi e disponibilità sono identici. Paesi di destinazione per lingua; il negozio è in Italia.
+CHATGPT_COL = ['item_id', 'title', 'description', 'url', 'brand', 'seller_name', 'seller_url', 'image_url', 'additional_image_urls',
+               'availability', 'price', 'sale_price', 'condition', 'gtin', 'mpn', 'product_category', 'group_id',
+               'listing_has_variations', 'variant_dict', 'color', 'weight', 'item_weight_unit', 'target_countries',
+               'store_country', 'is_ads_eligible']
+CHATGPT_PAESI = {'it': ['IT'], 'en': ['NL', 'BE'], 'fr': ['FR', 'BE'], 'de': ['DE', 'AT'], 'es': ['ES']}
+CHATGPT_DESCR = 1500   # caratteri di descrizione (il limite di OpenAI è 5000): tiene il file sotto il peso che Pages regge
+CHATGPT_FOTO = 3       # foto aggiuntive
+
+
+def gtin_valido(g):
+    """Cifra di controllo GS1: OpenAI scarta la riga se è sbagliata."""
+    if not g.isdigit() or len(g) not in (8, 12, 13, 14):
+        return False
+    s = sum(int(c) * (3 if i % 2 == 0 else 1) for i, c in enumerate(reversed(g[:-1])))
+    return (10 - s % 10) % 10 == int(g[-1])
+
+
+def riga_chatgpt(it, l):
+    _, dominio, _ = LINGUE[l]
+    cc = re.findall(r'<g:([a-z_0-9]+)>([^<]*)</g:\1>', it)
+    c = {}
+    for k, v in cc:
+        c.setdefault(k, html.unescape(v))
+    altre = [html.unescape(v) for k, v in cc if k == 'additional_image_link'][:CHATGPT_FOTO]
+    link = c['link'] + ('&' if '?' in c['link'] else '?') + 'utm_source=chatgpt&utm_medium=cpc&utm_campaign=feed-prodotti'
+    peso = (c.get('shipping_weight') or '').split(' ')[0]
+    gruppo = c.get('item_group_id', '')
+    gtin = c.get('gtin', '') if gtin_valido(c.get('gtin', '')) else ''
+    return {'item_id': c['id'], 'title': c['title'], 'description': spazi(c.get('description') or c['title'])[:CHATGPT_DESCR],
+            'url': link, 'brand': c.get('brand') or 'Universo Ceramiche', 'seller_name': 'Universo Ceramiche', 'seller_url': dominio,
+            'image_url': c['image_link'], 'additional_image_urls': ','.join(u.replace(',', '%2C') for u in altre),
+            'availability': c['availability'], 'price': c['price'], 'sale_price': c.get('sale_price', ''), 'condition': 'new',
+            'gtin': gtin, 'mpn': c.get('mpn') or ('' if gtin else c['id']), 'product_category': c.get('product_type', ''),
+            'group_id': gruppo, 'listing_has_variations': 'true' if gruppo else 'false',
+            'variant_dict': json.dumps({'color': c['color']}, ensure_ascii=False) if gruppo and c.get('color') else '',
+            'color': c.get('color', ''), 'weight': peso, 'item_weight_unit': 'kg' if peso else '',
+            'target_countries': json.dumps(CHATGPT_PAESI[l]), 'store_country': 'IT', 'is_ads_eligible': 'true'}
+
+
+def scrivi_chatgpt(l, items):
+    import csv
+    # stesso contenuto in due file: .csv (quello che la guida di OpenAI nomina) e .csv.gz (16 volte più leggero; la guida
+    # non dice se è accettato: si prova al collegamento). Il flusso pubblica i .gz di tutte le lingue e il .csv dell'italiano.
+    with open(OUT / f'feed-chatgpt-{l}.csv', 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, CHATGPT_COL, quoting=csv.QUOTE_MINIMAL, lineterminator='\n')
+        w.writeheader()
+        for it in items:
+            w.writerow(riga_chatgpt(it, l))
+    with open(OUT / f'feed-chatgpt-{l}.csv', 'rb') as f, gzip.open(OUT / f'feed-chatgpt-{l}.csv.gz', 'wb', compresslevel=6) as g:
+        shutil.copyfileobj(f, g)
+
+
 def scrivi(l, items):
     _, dominio, _ = LINGUE[l]
     testa = ('<?xml version="1.0" encoding="utf-8"?>\n<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0"><channel>\n'
@@ -386,6 +442,7 @@ def scrivi(l, items):
             f.write(testa)
             f.writelines(righe)
             f.write('</channel></rss>\n')
+    scrivi_chatgpt(l, items)
 
 
 def confronta(l):
@@ -416,6 +473,12 @@ def main():
     lingue = args.lingue.split(',')
     if args.fase == 'percorsi':
         return percorsi(lingue)
+    if args.fase == 'chatgpt':   # [CHG-1424] rifà solo i CSV di ChatGPT dai feed già scritti in out/shopify (prova senza Shopify)
+        for l in lingue:
+            with gzip.open(OUT / f'feed-{l}.xml.gz', 'rt', encoding='utf-8') as f:
+                scrivi_chatgpt(l, re.findall(r'<item>.*?</item>', f.read(), re.S))
+            log(l, 'feed-chatgpt scritto')
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     sp = Shopify()
     log('esportazione da Shopify…')
