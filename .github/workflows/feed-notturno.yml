@@ -104,8 +104,8 @@ jobs:
             cp "out/shopify/feed-chatgpt-$l.csv.gz" "out/feed-chatgpt-$l.csv.gz"   # [CHG-1424] feed per ChatGPT Ads
             echo "feed-$l, feed-meta-$l e feed-chatgpt-$l da Shopify"
           done
-          # [CHG-1424] il CSV non compresso solo per l'italiano (235 MB: cinque lingue supererebbero il limite di 1 GB di Pages)
-          if [ -f out/shopify/feed-chatgpt-it.csv ]; then cp out/shopify/feed-chatgpt-it.csv out/feed-chatgpt-it.csv; fi
+          # [CHG-1424.1] il CSV non compresso (235 MB) NON si pubblica: col pacchetto a 478 MB la pubblicazione su Pages
+          # scadeva dopo 10 minuti (giro 113 dell'11/12) e non uscivano nemmeno i feed Google e Meta. Solo i .csv.gz.
       - uses: actions/cache/save@v6
         if: always() && hashFiles('stato/stato.json.gz') != ''
         with:
