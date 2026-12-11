@@ -101,11 +101,29 @@ jobs:
           for l in $(echo "$L" | tr ',' ' '); do
             cp "out/shopify/feed-$l.xml.gz" "out/feed-$l.xml.gz"
             cp "out/shopify/feed-meta-$l.xml.gz" "out/feed-meta-$l.xml.gz"
-            cp "out/shopify/feed-chatgpt-$l.csv.gz" "out/feed-chatgpt-$l.csv.gz"   # [CHG-1424] feed per ChatGPT Ads
-            echo "feed-$l, feed-meta-$l e feed-chatgpt-$l da Shopify"
+            echo "feed-$l e feed-meta-$l da Shopify"
           done
-          # [CHG-1424.1] il CSV non compresso (235 MB) NON si pubblica: col pacchetto a 478 MB la pubblicazione su Pages
-          # scadeva dopo 10 minuti (giro 113 dell'11/12) e non uscivano nemmeno i feed Google e Meta. Solo i .csv.gz.
+      # [CHG-1424.2] Feed per ChatGPT Ads: NON su Pages. Tutta la cartella out/ (quindi anche out/shopify) finisce nel pacchetto
+      # di Pages: coi cinque CSV (oltre 1 GB non compressi) la pubblicazione scadeva dopo 10 minuti e non uscivano nemmeno i
+      # feed Google e Meta (giri 113-116 dell'11/12). I file vanno tra gli allegati della release «feed-chatgpt»
+      # (indirizzo fisso: .../releases/download/feed-chatgpt/feed-chatgpt-<lingua>.csv e .csv.gz) e si tolgono da out/.
+      # Se questo passo fallisce il giro prosegue: i feed Google e Meta vengono prima.
+      - name: Feed ChatGPT sulla release feed-chatgpt
+        if: hashFiles('out/shopify/feed-chatgpt-it.csv.gz') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view feed-chatgpt >/dev/null 2>&1 || gh release create feed-chatgpt --target main \
+            --title "Feed ChatGPT Ads" --notes "CSV per ChatGPT Ads, riscritti a ogni giro del feed notturno."
+          gh release upload feed-chatgpt out/shopify/feed-chatgpt-*.csv out/shopify/feed-chatgpt-*.csv.gz --clobber
+          ls -la out/shopify/
+      - name: Toglie i feed ChatGPT dal pacchetto di Pages
+        if: always()
+        run: |
+          rm -f out/shopify/feed-chatgpt-* out/feed-chatgpt-*
+          du -sh out out/* 2>/dev/null | sort -h | tail -15
       - uses: actions/cache/save@v6
         if: always() && hashFiles('stato/stato.json.gz') != ''
         with:
