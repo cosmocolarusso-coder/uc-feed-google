@@ -404,7 +404,8 @@ def riga_chatgpt(it, l):
     return {'item_id': c['id'], 'title': c['title'], 'description': spazi(c.get('description') or c['title'])[:CHATGPT_DESCR],
             'url': link, 'brand': c.get('brand') or 'Universo Ceramiche', 'seller_name': 'Universo Ceramiche', 'seller_url': dominio,
             'image_url': c['image_link'], 'additional_image_urls': ','.join(u.replace(',', '%2C') for u in altre),
-            'availability': c['availability'], 'price': c['price'], 'sale_price': c.get('sale_price', ''), 'condition': 'new',
+            'availability': c['availability'], 'price': c.get('sale_price') or c['price'], 'sale_price': '',  # [CHG-1424.3] mai il listino barrato: solo il prezzo di vendita
+            'condition': 'new',
             'gtin': gtin, 'mpn': c.get('mpn') or ('' if gtin else c['id']), 'product_category': c.get('product_type', ''),
             'group_id': gruppo, 'listing_has_variations': 'true' if gruppo else 'false',
             'variant_dict': json.dumps({'color': c['color']}, ensure_ascii=False) if gruppo and c.get('color') else '',
