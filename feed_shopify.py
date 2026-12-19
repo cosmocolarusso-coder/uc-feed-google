@@ -365,7 +365,9 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
                 c.append(('g:shipping', f'<g:country>{paese}</g:country><g:price>{cs:.2f} {valuta}</g:price>'))
     c += [('g:custom_label_0', brand or 'senza brand'), ('g:custom_label_1', cl1 or 'senza categoria'),
           ('g:custom_label_2', disp),
-          ('g:custom_label_3', 'sotto 50' if prezzo < 50 else 'sotto 200' if prezzo < 200 else 'sotto 1000' if prezzo < 1000 else 'oltre 1000')]
+          ('g:custom_label_3', 'sotto 50' if prezzo < 50 else 'sotto 200' if prezzo < 200 else 'sotto 1000' if prezzo < 1000 else 'oltre 1000'),
+          # [CHG-1478] soglia unica per i filtri inventario delle campagne Shopping (un filtro accetta un solo valore per etichetta)
+          ('g:custom_label_4', 'da 300' if prezzo >= 300 else 'sotto 300')]
     q = 999 if disp == 'backorder' else min(int(v.get('inventoryQuantity') or 0), GIACENZA_MAX) if disp == 'in_stock' else 0
     return f'<item><!--q:{q}-->' + ''.join(f'<{k}>{x if k == "g:shipping" else escape(str(x))}</{k}>' for k, x in c) + '</item>\n', None
 
