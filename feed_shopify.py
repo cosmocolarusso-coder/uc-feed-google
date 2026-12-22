@@ -375,7 +375,11 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
           ('g:custom_label_2', disp),
           ('g:custom_label_3', 'sotto 50' if prezzo < 50 else 'sotto 200' if prezzo < 200 else 'sotto 1000' if prezzo < 1000 else 'oltre 1000'),
           # [CHG-1478] soglia unica per i filtri inventario delle campagne Shopping (un filtro accetta un solo valore per etichetta)
-          ('g:custom_label_4', 'da 300' if prezzo >= 300 else 'sotto 300')]
+          # [CHG-1497.2] Outlet (etichetta uc-outlet, escluso dalle offerte del sito): «outlet da 300» / «outlet sotto 300», per
+          # escluderlo dalle promozioni di Merchant Center col filtro «Etichetta» (gli ID con «/», «.» o «#» il filtro per ID non
+          # li accetta). Un filtro inventario «custom_label_4 = da 300» lascia fuori anche l'Outlet da 300 €: per tenerlo, aggiungere
+          # «outlet da 300».
+          ('g:custom_label_4', ('outlet ' if 'uc-outlet' in p.get('tags', []) else '') + ('da 300' if prezzo >= 300 else 'sotto 300'))]
     q = 999 if disp == 'backorder' else min(int(v.get('inventoryQuantity') or 0), GIACENZA_MAX) if disp == 'in_stock' else 0
     return f'<item><!--q:{q}-->' + ''.join(f'<{k}>{x if k == "g:shipping" else escape(str(x))}</{k}>' for k, x in c) + '</item>\n', None
 
