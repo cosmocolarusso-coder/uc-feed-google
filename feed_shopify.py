@@ -116,14 +116,19 @@ ESPORTA = '''{ products(query: "status:active") { edges { node {
     %s
     inventoryItem { measurement { weight { value unit } } } } } }
 } } } }''' % (NEGOZIO_ONLINE, ' '.join(f'cp_{l}: contextualPricing(context: {{country: {c}}}) {{ price {{ amount }} compareAtPrice {{ amount }} }}' for l, c in PAESE.items()))
+# [CHG-1497.2] L'app del giro su GitHub non ha il permesso read_publications: con publishedOnPublication Shopify rifiuta l'intera
+# esportazione (ACCESS_DENIED, giro delle 11:26 del 22/12, feed fermi). Allora si rifà senza: le varianti nascoste restano nel feed
+# come prima del CHG-1494, finché all'app non si dà read_publications; da lì il controllo torna da solo.
+ESPORTA_SENZA_ONLINE = ESPORTA.replace('    online: publishedOnPublication(publicationId: "%s")\n' % NEGOZIO_ONLINE, '')
+assert ESPORTA_SENZA_ONLINE != ESPORTA
 
 
 def log(*a):
     print(datetime.datetime.now().strftime('%H:%M:%S'), *a, flush=True)
 
 
-def esporta(sp):
-    r = sp.gql('mutation($q:String!){bulkOperationRunQuery(query:$q){bulkOperation{id} userErrors{message}}}', {'q': ESPORTA})
+def esporta(sp, q=ESPORTA):
+    r = sp.gql('mutation($q:String!){bulkOperationRunQuery(query:$q){bulkOperation{id} userErrors{message}}}', {'q': q})
     if r['bulkOperationRunQuery']['userErrors']:
         sys.exit(r['bulkOperationRunQuery']['userErrors'])
     while True:
@@ -132,6 +137,10 @@ def esporta(sp):
             break
         time.sleep(5)
     if op['status'] != 'COMPLETED':
+        if q is ESPORTA and op.get('errorCode') == 'ACCESS_DENIED':   # [CHG-1497.2] vedi ESPORTA_SENZA_ONLINE
+            log('esportazione rifiutata (ACCESS_DENIED): la rifaccio senza il controllo delle varianti nascoste (manca read_publications)')
+            NASCOSTE['controllo'] = False
+            return esporta(sp, ESPORTA_SENZA_ONLINE)
         sys.exit(op)
     righe = subprocess.run(['curl', '-s', op['url']], capture_output=True, text=True, check=True).stdout.splitlines()
     prod = {}
@@ -541,7 +550,8 @@ def main():
         rapporto['lingue'][l] = {'item': len(items), 'esclusi': motivi, 'confronto': confronta(l)}
         log(l, len(items), 'item;', json.dumps({k: v for k, v in rapporto['lingue'][l]['confronto'].items() if not k.startswith('esempi')}))
     rapporto['varianti_nascoste'] = NASCOSTE['varianti']   # [CHG-1494]
-    log('varianti tolte dal Negozio online, fuori dal feed:', NASCOSTE['varianti'])
+    rapporto['varianti_nascoste_controllo'] = NASCOSTE.get('controllo', True)   # [CHG-1497.2] False = manca read_publications
+    log('varianti tolte dal Negozio online, fuori dal feed:', NASCOSTE['varianti'] if NASCOSTE.get('controllo', True) else 'controllo non fatto (manca read_publications)')
     rapporto['foto_feed'] = dict(CONTA_FOTO, cartella=len(list(FOTO_OUT.glob('*.jpg'))) if FOTO_OUT.exists() else 0)
     log('foto del feed (it):', rapporto['foto_feed'])
     (OUT / 'rapporto.json').write_text(json.dumps(rapporto, ensure_ascii=False, indent=1))
