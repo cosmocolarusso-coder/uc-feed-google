@@ -97,6 +97,10 @@ def costo_sped(profilo, paese, kg, prezzo):
         if ok:
             costi.append(min(ok))
     return max(costi) if costi else None
+# [CHG-1494] varianti tolte dal Negozio online (publishableUnpublish, es. Gessi CHG-1474.2/.3): fuori dal feed. Prima restavano
+# come out_of_stock col link a una finitura che sulla pagina non c'è più (+442 esauriti dal 19/12).
+NEGOZIO_ONLINE = 'gid://shopify/Publication/344212373848'
+NASCOSTE = {'varianti': 0}
 ESPORTA = '''{ products(query: "status:active") { edges { node {
   id handle title descriptionHtml vendor tags onlineStoreUrl
   uid: metafield(namespace: "uc_scheda", key: "storeden_uid") { value }
@@ -108,9 +112,10 @@ ESPORTA = '''{ products(query: "status:active") { edges { node {
   variants { edges { node { id sku price compareAtPrice inventoryQuantity inventoryPolicy barcode image { url width height } selectedOptions { value }
     gv: metafield(namespace: "uc_scheda", key: "giorni_consegna") { value }
     propria: metafield(namespace: "uc_fornitore", key: "propria") { value }
+    online: publishedOnPublication(publicationId: "%s")
     %s
     inventoryItem { measurement { weight { value unit } } } } } }
-} } } }''' % ' '.join(f'cp_{l}: contextualPricing(context: {{country: {c}}}) {{ price {{ amount }} compareAtPrice {{ amount }} }}' for l, c in PAESE.items())
+} } } }''' % (NEGOZIO_ONLINE, ' '.join(f'cp_{l}: contextualPricing(context: {{country: {c}}}) {{ price {{ amount }} compareAtPrice {{ amount }} }}' for l, c in PAESE.items()))
 
 
 def log(*a):
@@ -136,6 +141,9 @@ def esporta(sp):
             x['_media'], x['_var'] = [], []
             prod[x['id']] = x
         elif 'sku' in x:
+            if x.get('online') is False:   # [CHG-1494] variante nascosta dal Negozio online
+                NASCOSTE['varianti'] += 1
+                continue
             prod[x['__parentId']]['_var'].append(x)
             vi = x.get('image') or {}
             if vi.get('url') and vi.get('width'):
@@ -528,6 +536,8 @@ def main():
         scrivi(l, items)
         rapporto['lingue'][l] = {'item': len(items), 'esclusi': motivi, 'confronto': confronta(l)}
         log(l, len(items), 'item;', json.dumps({k: v for k, v in rapporto['lingue'][l]['confronto'].items() if not k.startswith('esempi')}))
+    rapporto['varianti_nascoste'] = NASCOSTE['varianti']   # [CHG-1494]
+    log('varianti tolte dal Negozio online, fuori dal feed:', NASCOSTE['varianti'])
     rapporto['foto_feed'] = dict(CONTA_FOTO, cartella=len(list(FOTO_OUT.glob('*.jpg'))) if FOTO_OUT.exists() else 0)
     log('foto del feed (it):', rapporto['foto_feed'])
     (OUT / 'rapporto.json').write_text(json.dumps(rapporto, ensure_ascii=False, indent=1))
