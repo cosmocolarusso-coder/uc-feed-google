@@ -47,11 +47,16 @@ PAESE = {'en': 'NL', 'fr': 'FR', 'de': 'DE', 'es': 'ES'}
 # norme degli account Merchant Center sono a fasce di prezzo. Il valore nel feed vale più della norma dell'account.
 # Tabelle = copia di assets/uc-sped.json del tema (profili veri di Shopify, shopify/tema-uc/sped_scheda.py tabelle):
 # dopo ogni cambio di tariffe ricopiarla in seed/uc-sped.json. Paesi = quelli delle norme di ogni account.
-PAESI_SPED = {'fr': ['FR', 'BE', 'NL'], 'de': ['DE', 'AT', 'BE', 'NL'], 'en': ['BE', 'NL'], 'es': ['ES']}
+PAESI_SPED = {'it': ['IT'], 'fr': ['FR', 'BE', 'NL'], 'de': ['DE', 'AT', 'BE', 'NL'], 'en': ['BE', 'NL'], 'es': ['ES']}
 try:
     SPED = json.loads((SEED / 'uc-sped.json').read_text())
 except (OSError, ValueError):
     SPED = None
+# [CHG-1536] Italia: per Google il costo è uno solo per tutto il paese (region e postal_code non valgono per l'Italia), quindi
+# si dichiara quello del continente, giusto per 96 ordini su 100; Sicilia e Sardegna pagano di più e lo vedono sul sito.
+# Con IT_CONTINENTE = False si dichiara la zona più cara, isole comprese: mai meno del vero, ma niente risulta gratuito.
+IT_CONTINENTE = True
+ISOLE_IT = {'AG', 'CA', 'CI', 'CL', 'CT', 'EN', 'ME', 'NU', 'OG', 'OR', 'OT', 'PA', 'RG', 'SR', 'SS', 'TP', 'VS'}
 
 
 # [CHG-1284.8] chiusura per ferie 20/12/2026–6/1/2027 (titolare 02/12: Merchant Center «dal nostro feed, in automatico»):
@@ -84,16 +89,31 @@ def gestione_chiusura(oggi):
     return None
 
 
+def zone_sped(profilo, paese):
+    zone = [z for z in SPED['profili'].get(profilo) or [] if paese in z['c']]
+    if paese == 'IT' and IT_CONTINENTE:
+        zone = [z for z in zone if not set(z['c']['IT']) <= ISOLE_IT]
+    return zone
+
+
+def soglia_gratis(profilo, paese):
+    """[CHG-1536] Importo da cui la spedizione è gratuita in tutte le zone (riga a 0 € con un minimo d'ordine), o None."""
+    if not SPED:
+        return None
+    s = [min((r[2] for r in SPED['tabelle'][z['t']] if r[4] == 0 and r[2]), default=None) for z in zone_sped(profilo, paese)]
+    return max(s) if s and None not in s else None
+
+
 def costo_sped(profilo, paese, kg, prezzo):
     """Spedizione di UN pezzo: per ogni zona del profilo che copre il paese la tariffa più bassa che vale (come il
     carrello); se il paese è diviso in più zone (province) la più alta, per non dichiarare meno del vero."""
     if not SPED or not kg:
         return None
-    zone = [z for z in SPED['profili'].get(profilo) or [] if paese in z['c']]
+    zone = zone_sped(profilo, paese)
     costi = []
     for z in zone:
         ok = [r[4] for r in SPED['tabelle'][z['t']]
-              if r[0] <= kg and (r[1] is None or kg <= r[1]) and (r[2] is None or prezzo >= r[2]) and (r[3] is None or prezzo <= r[3])]
+              if (r[0] is None or r[0] <= kg) and (r[1] is None or kg <= r[1]) and (r[2] is None or prezzo >= r[2]) and (r[3] is None or prezzo <= r[3])]
         if ok:
             costi.append(min(ok))
     return max(costi) if costi else None
@@ -192,7 +212,7 @@ def leggi_feed(url):
     x = gzip.decompress(dati).decode() if dati[:2] == b'\x1f\x8b' else dati.decode()
     out = {}
     for it in re.findall(r'<item>(.*?)</item>', x, re.S):
-        c = {k: html.unescape(v) for k, v in re.findall(r'<g:([a-z_0-9]+)>([^<]*)</g:\1>', it)}
+        c = {k: html.unescape(v) for k, v in reversed(re.findall(r'<g:([a-z_0-9]+)>([^<]*)</g:\1>', it))}   # [CHG-1536] vale il primo: g:shipping ha un altro g:price
         out[c.get('id', '')] = c
     return out
 
@@ -380,6 +400,9 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
             cs = costo_sped((p.get('sped') or {}).get('value') or 'g', paese, kg, prezzo)
             if cs is not None:
                 c.append(('g:shipping', f'<g:country>{paese}</g:country><g:price>{cs:.2f} {valuta}</g:price>'))
+                soglia = soglia_gratis((p.get('sped') or {}).get('value') or 'g', paese) if paese == 'IT' else None
+                if soglia:   # [CHG-1536] «gratuita da 300 €»: compare da sola quando la tabella ha la soglia (dal 7/1/2027)
+                    c.append(('g:free_shipping_threshold', f'<g:country>{paese}</g:country><g:price_threshold>{soglia:.2f} {valuta}</g:price_threshold>'))
     c += [('g:custom_label_0', brand or 'senza brand'), ('g:custom_label_1', cl1 or 'senza categoria'),
           ('g:custom_label_2', disp),
           ('g:custom_label_3', 'sotto 50' if prezzo < 50 else 'sotto 200' if prezzo < 200 else 'sotto 1000' if prezzo < 1000 else 'oltre 1000'),
@@ -390,7 +413,7 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
           # «outlet da 300».
           ('g:custom_label_4', ('outlet ' if 'uc-outlet' in p.get('tags', []) else '') + ('da 300' if prezzo >= 300 else 'sotto 300'))]
     q = 999 if disp == 'backorder' else min(int(v.get('inventoryQuantity') or 0), GIACENZA_MAX) if disp == 'in_stock' else 0
-    return f'<item><!--q:{q}-->' + ''.join(f'<{k}>{x if k == "g:shipping" else escape(str(x))}</{k}>' for k, x in c) + '</item>\n', None
+    return f'<item><!--q:{q}-->' + ''.join(f'<{k}>{x if k in ("g:shipping", "g:free_shipping_threshold") else escape(str(x))}</{k}>' for k, x in c) + '</item>\n', None
 
 
 # [CHG-1424] Feed per ChatGPT Ads (ads.openai.com → Feed di prodotti → «Usa un URL ospitato»): CSV UTF-8 con le colonne di
@@ -474,7 +497,7 @@ def confronta(l):
     nuovo = {}
     with gzip.open(OUT / f'feed-{l}.xml.gz', 'rt', encoding='utf-8') as f:
         for it in re.findall(r'<item>(.*?)</item>', f.read(), re.S):
-            c = {k: html.unescape(v) for k, v in re.findall(r'<g:([a-z_0-9]+)>([^<]*)</g:\1>', it)}
+            c = {k: html.unescape(v) for k, v in reversed(re.findall(r'<g:([a-z_0-9]+)>([^<]*)</g:\1>', it))}   # [CHG-1536] vale il primo: g:shipping ha un altro g:price
             nuovo[c['id']] = c
     vecchio = leggi_feed(f'{PAGES}feed-{l}.xml.gz')
     comuni = set(nuovo) & set(vecchio)
