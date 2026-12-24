@@ -125,11 +125,13 @@ ESPORTA = '''{ products(query: "status:active") { edges { node {
   id handle title descriptionHtml vendor tags onlineStoreUrl
   uid: metafield(namespace: "uc_scheda", key: "storeden_uid") { value }
   mq: metafield(namespace: "uc_scheda", key: "mq_confezione") { value }
+  mt: metafield(namespace: "uc_scheda", key: "metri_scatola") { value }
   giorni: metafield(namespace: "uc_scheda", key: "giorni_consegna") { value }
   sped: metafield(namespace: "uc_scheda", key: "profilo_sped") { value }
   gf: metafield(namespace: "uc_scheda", key: "giacenza_fornitore") { value }
   media(first: 40) { edges { node { alt preview { image { url width height } } } } }
   variants { edges { node { id sku price compareAtPrice inventoryQuantity inventoryPolicy barcode image { url width height } selectedOptions { value }
+    um: unitPriceMeasurement { quantityUnit }
     gv: metafield(namespace: "uc_scheda", key: "giorni_consegna") { value }
     propria: metafield(namespace: "uc_fornitore", key: "propria") { value }
     online: publishedOnPublication(publicationId: "%s")
@@ -320,6 +322,12 @@ def escluso(p, v):
     return None
 
 
+def metri(p, mq):
+    """[CHG-1544.1] Vero se mq_confezione sono METRI: lo dice il campo metri_scatola (Marazzi, Ragno) o il titolo («2,40 m», «rotolo 50 m»)."""
+    lunghi = [float(x.replace(',', '.')) for x in re.findall(r'(\d+(?:,\d+)?) m\b', p['title'])] + [float((p.get('mt') or {}).get('value') or 0)]
+    return any(abs(x - mq) < 0.01 for x in lunghi)
+
+
 def item(p, v, l, tr, perc, oggi, gruppo=None):
     _, dominio, valuta = LINGUE[l]
     if l == 'it':
@@ -377,8 +385,12 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
     else:
         c.append(('g:price', f'{prezzo:.2f} {valuta}'))
     mq = float((p.get('mq') or {}).get('value') or 0)
-    if mq > 0:
+    # [CHG-1544.1] mq_confezione è in m² solo dove il sito ha il prezzo al m². Nei battiscopa, nei profili e nei cordoli di saldatura sono i
+    # metri della confezione, e uscivano come m² (1.389 articoli in Italia il 24/12). Se non si sa, niente misura.
+    if mq > 0 and (v.get('um') or {}).get('quantityUnit') == 'M2':
         c += [('g:unit_pricing_measure', f'{mq:g}sqm'), ('g:unit_pricing_base_measure', '1sqm')]
+    elif mq > 0 and metri(p, mq):
+        c += [('g:unit_pricing_measure', f'{round(mq, 2):g}m'), ('g:unit_pricing_base_measure', '1m')]
     if brand:
         c.append(('g:brand', brand))
     ean = re.sub(r'\D', '', v.get('barcode') or '')

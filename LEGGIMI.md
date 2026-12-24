@@ -31,7 +31,7 @@ Storeden permette 100.000 chiamate ogni 24 ore per chiave e le traduzioni costan
   - `in_stock` se c'è giacenza;
   - `out_of_stock` negli altri casi.
 - Categoria Google ufficiale secondo `REGOLE_CATEGORIA` in `genera_feed.py`; le vostre categorie, tradotte, vanno in `product_type`.
-- Piastrelle: `unit_pricing_measure` sono i m² nella confezione, così Google mostra il prezzo al m².
+- Piastrelle: `unit_pricing_measure` sono i m² nella confezione, così Google mostra il prezzo al m². [CHG-1544.1] Solo dove il sito ha il prezzo al m² (`unitPriceMeasurement` = `M2`): nei battiscopa, nei profili e nei cordoli di saldatura `mq_confezione` contiene i metri della confezione, che escono come `m` (se lo dicono il titolo o il campo `metri_scatola`); altrimenti niente misura.
 - Link: `https://universoceramiche.<dominio>/product/<id>`.
 
 ## Comandi
