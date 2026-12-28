@@ -588,6 +588,29 @@ def scrivi_chatgpt(l, items):
         shutil.copyfileobj(f, g)
 
 
+# [CHG-1567] Prezzo da mostrare negli annunci di Meta (parole del titolare, 28/12/2026: «fallo uscire a mq dove serve»).
+# Il campo price resta quello della pagina, cioè la scatola: Meta lo confronta col sito. Il testo già pronto va nell'etichetta 3 dei
+# soli file per Meta, che negli annunci si richiama con {{product.custom_label_3}}: «54,86 €/m² (Paket 79,00 €)» per pavimenti e
+# rivestimenti venduti a scatola, «529,00 €» per tutto il resto. Nel file di Google l'etichetta 3 resta la fascia di prezzo.
+SCATOLA = {'it': 'scatola', 'fr': 'boîte', 'de': 'Paket', 'en': 'box', 'es': 'caja'}
+ROTOLO = {'it': 'rotolo', 'fr': 'rouleau', 'de': 'Rolle', 'en': 'roll', 'es': 'rollo'}   # tappetini e pavimenti Tarkett
+
+
+def soldi(x, l):
+    n = f'{x:,.2f}'
+    return '€' + n if l == 'en' else n.replace(',', 'X').replace('.', ',').replace('X', '.') + '\u00a0€'   # spazio che non va a capo
+
+
+def prezzo_meta(i, l):
+    g = lambda k: (re.search(rf'<g:{k}>([^<]*)</g:{k}>', i) or [None, ''])[1]  # noqa: E731
+    p = float((g('sale_price') or g('price')).split()[0])
+    m = g('unit_pricing_measure')
+    if not m.endswith('sqm') or float(m[:-3]) <= 0:
+        return soldi(p, l)
+    conf = (ROTOLO if re.search(rf'\b{ROTOLO[l]}\b', g('title'), re.I) else SCATOLA)[l]
+    return f'{soldi(round(p / float(m[:-3]) + 1e-9, 2), l)}/m² ({conf}\u00a0{soldi(p, l)})'
+
+
 def scrivi(l, items):
     _, dominio, _ = LINGUE[l]
     testa = ('<?xml version="1.0" encoding="utf-8"?>\n<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0"><channel>\n'
@@ -600,7 +623,9 @@ def scrivi(l, items):
     meta_val = {'in_stock': 'in stock', 'backorder': 'in stock', 'out_of_stock': 'out of stock'}
     meta = lambda i: q.sub(r'<g:quantity_to_sell_on_facebook>\1</g:quantity_to_sell_on_facebook>',  # noqa: E731
                            meta_disp.sub(lambda m: f'<g:availability>{meta_val[m.group(1)]}</g:availability>', i))
-    for nome, righe in ((f'feed-{l}.xml.gz', [q.sub('', i) for i in items]), (f'feed-meta-{l}.xml.gz', [meta(i) for i in items])):
+    et3 = re.compile(r'<g:custom_label_3>[^<]*</g:custom_label_3>')   # [CHG-1567] solo per Meta: prezzo da mostrare negli annunci
+    meta_p = lambda i: et3.sub(lambda m: f'<g:custom_label_3>{prezzo_meta(i, l)}</g:custom_label_3>', meta(i))  # noqa: E731
+    for nome, righe in ((f'feed-{l}.xml.gz', [q.sub('', i) for i in items]), (f'feed-meta-{l}.xml.gz', [meta_p(i) for i in items])):
         with gzip.open(OUT / nome, 'wt', encoding='utf-8', compresslevel=6) as f:
             f.write(testa)
             f.writelines(righe)
