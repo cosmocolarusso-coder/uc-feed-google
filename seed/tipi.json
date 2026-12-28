@@ -1,0 +1,2215 @@
+{
+ "_nota": "tipo di prodotto per chi non ce l'ha in percorsi-<l>.json.gz. categorie: etichetta sd-cat-<n>; menu: etichetta uc-m-<voce>, vale la prima in elenco; nomi: percorso italiano -> nelle altre lingue",
+ "categorie": {
+  "31596037": "Arredo bagno",
+  "31596039": "Arredo bagno > Arredo > Accessori bagno",
+  "31596062": "Arredo bagno > Arredo > Lavabi",
+  "31596063": "Arredo bagno > Arredo > Mobili bagno",
+  "31596064": "Arredo bagno > Arredo > Termoarredi",
+  "31596066": "Arredo bagno > Doccia > Box Doccia",
+  "31596067": "Arredo bagno > Doccia > Piatti Doccia",
+  "31596068": "Arredo bagno > Rubinetteria",
+  "31596069": "Arredo bagno > Rubinetteria > Rubinetteria bidet",
+  "31596070": "Arredo bagno > Rubinetteria > Rubinetteria doccia",
+  "31596071": "Arredo bagno > Rubinetteria > Rubinetteria lavabo",
+  "31596072": "Arredo bagno > Sanitari",
+  "31596073": "Arredo bagno > Sanitari > Cassette risciacquo",
+  "31596074": "Arredo bagno > Sanitari > Disabili",
+  "31596075": "Arredo bagno > Sanitari > Filomuro",
+  "31596076": "Arredo bagno > Sanitari > Sospesi",
+  "31596077": "Arredo bagno > Sanitari > Staffe fissaggio",
+  "31596078": "Arredo bagno > Sanitari > Traslati",
+  "31596079": "Arredo bagno > Vasca da bagno",
+  "31596224": "Posa e manutenzione",
+  "31765282": "Pavimenti",
+  "31765283": "Pavimenti > SPC",
+  "31765303": "Pavimenti > Gres porcellanato",
+  "31765304": "Pavimenti > Gres porcellanato > Effetto Legno",
+  "31765320": "Pavimenti > Gres porcellanato > Effetto Cemento",
+  "31765321": "Pavimenti > Gres porcellanato > Effetto Marmo",
+  "31765333": "Pavimenti > Gres porcellanato > Effetto Cotto",
+  "31765334": "Pavimenti > Gres porcellanato > Effetto Resina",
+  "31765345": "Pavimenti > Gres porcellanato > Effetto Pietra",
+  "31765383": "Pavimenti > Antiscivolo da esterno",
+  "31765388": "Pavimenti > Gres porcellanato",
+  "31765416": "Rivestimenti",
+  "31765417": "Rivestimenti > Decorativo",
+  "31765453": "Rivestimenti > Gres porcellanato",
+  "31765454": "Rivestimenti > Gres porcellanato > Effetto Marmo",
+  "31765471": "Rivestimenti > Gres porcellanato > Tinta Unita",
+  "31765491": "Rivestimenti > Mosaici",
+  "31765563": "Posa e manutenzione > Fughe",
+  "31765622": "Posa e manutenzione > Collanti",
+  "31765627": "Pavimenti > Gres spessore 2cm",
+  "31787557": "Pavimenti > Gres porcellanato > Effetto Marmo > 60x120cm rettificato",
+  "31787558": "Pavimenti > Gres porcellanato > Effetto Marmo",
+  "31787559": "Pavimenti > Gres porcellanato > Effetto Pietra > 45x90cm rettificato",
+  "31787990": "Pavimenti > Antiscivolo da esterno > 20x40cm",
+  "31787991": "Pavimenti > Gres porcellanato > Effetto Cemento > 80x80cm rettificato",
+  "31787992": "Pavimenti > Gres porcellanato > Effetto Marmo > 120x120cm rettificato",
+  "31787993": "Pavimenti > Gres porcellanato > Effetto Pietra > 120x120cm rettificato",
+  "31787994": "Pavimenti > Gres porcellanato > Effetto Resina > 71x71cm rettificato",
+  "31788231": "Pavimenti > Gres porcellanato > Effetto Legno > 20x90cm",
+  "31788462": "Pavimenti > Antiscivolo da esterno > 60x60cm Spessore 2cm",
+  "31788464": "Pavimenti > Gres porcellanato > Effetto Legno > 20X120cm rettificato",
+  "31788465": "Pavimenti > Gres porcellanato > Effetto Marmo",
+  "31788466": "Rivestimenti > Decorativo > 60x120cm rettificato",
+  "31796882": "Rivestimenti > Decorativo > 20x20cm",
+  "31796883": "Rivestimenti > Decorativo > Listelli e Decori",
+  "31796884": "Rivestimenti > Moderno",
+  "31796885": "Rivestimenti > Moderno > Effetto legno",
+  "31796886": "Rivestimenti > Moderno > Effetto legno > 25x60cm",
+  "31796887": "Rivestimenti > Moderno > Effetto pietra",
+  "31796888": "Rivestimenti > Moderno > Effetto pietra > 25x60cm",
+  "31796889": "Rivestimenti > Moderno > Tinta unita",
+  "31796890": "Rivestimenti > Moderno > Tinta unita > 20x20cm",
+  "31796983": "Rivestimenti > Moderno > Effetto marmo",
+  "31853179": "Pavimenti > Gres porcellanato > Battiscopa",
+  "31853180": "Pavimenti > Gres porcellanato > Effetto Cemento > 60x120cm rettificato",
+  "31887691": "Pavimenti > Gres porcellanato > Effetto Resina",
+  "31887723": "Pavimenti > Gres porcellanato > Effetto Cemento",
+  "31887724": "Pavimenti > Gres porcellanato > Effetto Legno",
+  "31887725": "Pavimenti > Gres porcellanato > Effetto Marmo",
+  "31887726": "Pavimenti > Gres porcellanato > Effetto Marmo > 80x80cm rettificato",
+  "31890289": "Pavimenti > SPC > Effetto Legno",
+  "31923233": "Pavimenti > SPC > Effetto pietra",
+  "31923234": "Pavimenti > SPC > Effetto Legno > 20x120cm",
+  "32106109": "Pavimenti > Gres porcellanato > Effetto Cemento > 60x60cm rettificato",
+  "32582775": "Pavimenti > Gres porcellanato > Effetto Pietra > 60x120cm rettificato",
+  "32586396": "Pavimenti > Gres porcellanato > Effetto Legno > 30x120cm rettificato",
+  "32589225": "Pavimenti > Antiscivolo da esterno > 30x60cm",
+  "32589227": "Pavimenti > Gres porcellanato > Effetto Resina > 60x120cm rettificato",
+  "32590428": "Arredo bagno > Doccia > Canalina di scarico",
+  "32590429": "Arredo bagno > Rubinetteria > Cucina",
+  "32811489": "Pavimenti > Gres porcellanato > Effetto Legno > 15x60cm",
+  "32942745": "Rivestimenti > Moderno > Effetto Cemento",
+  "32942746": "Rivestimenti > Moderno > Effetto Cemento",
+  "32943105": "Rivestimenti > Moderno > Effetto Cemento > 25x60cm",
+  "32943106": "Rivestimenti > Moderno > Effetto marmo > 20x60cm",
+  "33165053": "Arredo bagno > Doccia > Piatti Doccia > 100x70cm",
+  "33165054": "Arredo bagno > Doccia > Piatti Doccia > 100x80cm",
+  "33165055": "Arredo bagno > Doccia > Piatti Doccia > 120x70cm",
+  "33165056": "Arredo bagno > Doccia > Piatti Doccia > 120x80cm",
+  "33165057": "Arredo bagno > Doccia > Piatti Doccia > 140x70cm",
+  "33165058": "Arredo bagno > Doccia > Piatti Doccia > 140x80cm",
+  "33165059": "Arredo bagno > Doccia > Piatti Doccia > 80x80cm",
+  "33165060": "Arredo bagno > Doccia > Piatti Doccia > 90x70cm",
+  "33165062": "Pavimenti > Antiscivolo da esterno",
+  "33165063": "Pavimenti > Gres porcellanato > Effetto Cemento",
+  "33165064": "Pavimenti > Gres porcellanato > Effetto Cemento > 71,5x71,5cm rettificato",
+  "33711565": "Arredo bagno > Doccia > Piatti Doccia > Ceramica",
+  "33711566": "Pavimenti > Gres porcellanato > Effetto Legno > 15x90cm rettificato",
+  "33711567": "Pavimenti > Gres porcellanato > Effetto Legno > 18x62cm",
+  "33711568": "Pavimenti > Gres porcellanato > Effetto Marmo > 71x71cm rettificato",
+  "34506535": "Arredo bagno > Sanitari > Hatria Pure Vortex",
+  "40628083": "Posa e manutenzione > Utensili",
+  "40710164": "Pavimenti > Gres porcellanato > Effetto Travertino",
+  "40710165": "Pavimenti > Gres porcellanato > Effetto Travertino > 60x120cm rettificato",
+  "40711472": "Pavimenti > Gres porcellanato",
+  "40711476": "Pavimenti > Gres porcellanato",
+  "41903146": "Pavimenti > Tarkett > Pavimenti Resilienti > Omogenei",
+  "41903147": "Pavimenti > Tarkett > Pavimenti Resilienti > Eterogenei",
+  "41903148": "Pavimenti > Tarkett > Pavimenti Resilienti > Vinilici in rotolo",
+  "41903149": "Pavimenti > Tarkett > Pavimenti Resilienti > Linoleum",
+  "41903151": "Pavimenti > Tarkett > Pavimenti Modulari > SPC",
+  "41903152": "Pavimenti > Tarkett > Pavimenti Modulari > LVT autoposanti",
+  "41903153": "Pavimenti > Tarkett > Pavimenti Modulari > LVT da incollo",
+  "41903154": "Pavimenti > Tarkett > Pavimenti Modulari > LVT interlocking",
+  "41903155": "Pavimenti > Tarkett > Pavimenti Modulari > Parquet",
+  "41903156": "Pavimenti > Tarkett > Pavimenti Modulari > Laminato",
+  "41903158": "Pavimenti > Tarkett > Pavimenti Tessili > Moquette a quadrotte",
+  "41903159": "Pavimenti > Tarkett > Pavimenti Tessili > Moquette a teli",
+  "41903161": "Pavimenti > Tarkett > Soluzioni Specifiche > Pavimenti sportivi",
+  "41903162": "Pavimenti > Tarkett > Soluzioni Specifiche > Aquasens - Sistema per ambienti umidi",
+  "41903163": "Pavimenti > Tarkett > Soluzioni Specifiche > Rivestimenti murali",
+  "41903164": "Pavimenti > Tarkett > Soluzioni Specifiche > Controllo elettrostatico",
+  "41903165": "Pavimenti > Tarkett > Soluzioni Specifiche > Pavimenti di sicurezza",
+  "41903166": "Pavimenti > Tarkett > Soluzioni Specifiche > Pavimenti acustici",
+  "41903170": "Pavimenti > Tarkett > Accessori > Battiscopa",
+  "41903171": "Pavimenti > Tarkett > Accessori > Profili",
+  "41903172": "Pavimenti > Tarkett > Accessori > Cordoli di saldatura",
+  "41903173": "Pavimenti > Tarkett > Accessori > Tappetini tecnici",
+  "41903174": "Pavimenti > Tarkett > Accessori > Accessori sportivi",
+  "41903175": "Pavimenti > Tarkett > Accessori > Accessori per ambienti umidi",
+  "41903176": "Pavimenti > Tarkett > Accessori > Prodotti per installazione e manutenzione",
+  "41903215": "Pavimenti > LVT",
+  "41903216": "Pavimenti > LVT",
+  "41903217": "Pavimenti > LVT",
+  "41903218": "Pavimenti > Parquet",
+  "41903219": "Pavimenti > Laminato",
+  "41931798": "Posa e manutenzione > Utensili > Tagliapiastrelle manuali",
+  "41931799": "Posa e manutenzione > Utensili > Segatrici elettriche",
+  "41931800": "Posa e manutenzione > Utensili > Dischi diamantati",
+  "41931801": "Posa e manutenzione > Utensili > Foratura piastrelle",
+  "41931802": "Posa e manutenzione > Utensili > Monospazzole e accessori",
+  "41931804": "Posa e manutenzione > Utensili > Attrezzature per grandi formati",
+  "41931805": "Posa e manutenzione > Utensili > Attrezzi per posa a colla",
+  "41931806": "Posa e manutenzione > Utensili > Attrezzi per stuccatura fughe",
+  "41931807": "Posa e manutenzione > Utensili > Vaschette, frattazzi e spugne",
+  "41931808": "Posa e manutenzione > Utensili > Miscelatori e minibetoniere",
+  "41931809": "Posa e manutenzione > Utensili > Battipiastrelle e staggie vibranti",
+  "41931810": "Posa e manutenzione > Utensili > Macchine per lavorazioni speciali",
+  "41931811": "Posa e manutenzione > Utensili > Attrezzi per facciate",
+  "41931812": "Posa e manutenzione > Utensili > Ginocchiere e attrezzi vari",
+  "41935236": "Arredo bagno > Sanitari > Disabili > Maniglioni e angolari",
+  "41935237": "Arredo bagno > Sanitari > Disabili > Barre ribaltabili e fisse",
+  "41935238": "Arredo bagno > Sanitari > Disabili > Saliscendi doccia",
+  "41935239": "Arredo bagno > Sanitari > Disabili > Corrimano componibili",
+  "41935240": "Arredo bagno > Sanitari > Disabili > Seggiolini e sgabelli doccia",
+  "41935241": "Arredo bagno > Sanitari > Disabili > Ausili estraibili",
+  "41935242": "Arredo bagno > Sanitari > Disabili > WC, bidet e pareti attrezzate",
+  "41935243": "Arredo bagno > Sanitari > Disabili > Accessori per WC",
+  "41935244": "Arredo bagno > Sanitari > Disabili > Lavabi e accessori lavabo",
+  "41935245": "Arredo bagno > Sanitari > Disabili > Rubinetteria",
+  "41935246": "Arredo bagno > Sanitari > Disabili > Specchi",
+  "41935247": "Arredo bagno > Sanitari > Disabili > Box, piatti doccia e reggitenda",
+  "41935248": "Arredo bagno > Sanitari > Disabili > Vasche con sportello",
+  "41935249": "Arredo bagno > Sanitari > Disabili > Docce e lavaocchi d'emergenza",
+  "41935250": "Arredo bagno > Sanitari > Disabili > Accessori bagno",
+  "41976092": "Posa e manutenzione > Edilizia > Altri prodotti per l'edilizia",
+  "41976096": "Posa e manutenzione > Edilizia > Ancoranti e fissaggi chimici",
+  "41976097": "Posa e manutenzione > Edilizia > Intonaci e rasanti",
+  "41976098": "Posa e manutenzione > Edilizia > Isolamento acustico",
+  "41976099": "Posa e manutenzione > Edilizia > Isolamento termico a cappotto",
+  "41976100": "Posa e manutenzione > Edilizia > Malte e ripristino calcestruzzo",
+  "41976101": "Posa e manutenzione > Edilizia > Pavimentazioni in resina e cementizie",
+  "41976104": "Posa e manutenzione > Edilizia > Pitture e rivestimenti murali",
+  "41976105": "Posa e manutenzione > Edilizia > Rinforzo strutturale",
+  "41976106": "Posa e manutenzione > Impermeabilizzanti",
+  "41976107": "Posa e manutenzione > Massetti e autolivellanti",
+  "41976108": "Posa e manutenzione > Primer e preparazione supporti",
+  "41976109": "Posa e manutenzione > Pulizia e protezione",
+  "41976110": "Posa e manutenzione > Sigillanti"
+ },
+ "etichette": {
+  "montolit-ricambio": "Posa e manutenzione > Utensili > Ricambi"
+ },
+ "menu": [
+  [
+   "rub-ricambi",
+   "Arredo bagno > Rubinetteria > Ricambi"
+  ],
+  [
+   "san-cassette",
+   "Arredo bagno > Sanitari > Cassette risciacquo"
+  ],
+  [
+   "maniglioni",
+   "Arredo bagno > Sanitari > Disabili > Maniglioni e angolari"
+  ],
+  [
+   "san-pure-vortex",
+   "Arredo bagno > Sanitari > Hatria Pure Vortex"
+  ],
+  [
+   "san-traslati",
+   "Arredo bagno > Sanitari > Traslati"
+  ],
+  [
+   "san-filomuro",
+   "Arredo bagno > Sanitari > Filomuro"
+  ],
+  [
+   "san-sospesi",
+   "Arredo bagno > Sanitari > Sospesi"
+  ],
+  [
+   "accessibile-tutto",
+   "Arredo bagno > Sanitari > Disabili"
+  ],
+  [
+   "bagno-accessibile",
+   "Arredo bagno > Sanitari > Disabili"
+  ],
+  [
+   "san-sedili",
+   "Arredo bagno > Sanitari > Sedili"
+  ],
+  [
+   "piatti-doccia",
+   "Arredo bagno > Doccia > Piatti Doccia"
+  ],
+  [
+   "box-doccia",
+   "Arredo bagno > Doccia > Box Doccia"
+  ],
+  [
+   "canaline",
+   "Arredo bagno > Doccia > Canalina di scarico"
+  ],
+  [
+   "rub-cucina",
+   "Arredo bagno > Rubinetteria > Cucina"
+  ],
+  [
+   "rub-bidet",
+   "Arredo bagno > Rubinetteria > Rubinetteria bidet"
+  ],
+  [
+   "rub-lavabo",
+   "Arredo bagno > Rubinetteria > Rubinetteria lavabo"
+  ],
+  [
+   "rub-doccia",
+   "Arredo bagno > Rubinetteria > Rubinetteria doccia"
+  ],
+  [
+   "rub-soffioni",
+   "Arredo bagno > Rubinetteria > Rubinetteria doccia"
+  ],
+  [
+   "rub-doccette",
+   "Arredo bagno > Rubinetteria > Rubinetteria doccia"
+  ],
+  [
+   "rub-colonne",
+   "Arredo bagno > Rubinetteria > Rubinetteria doccia"
+  ],
+  [
+   "rub-termostatici",
+   "Arredo bagno > Rubinetteria > Rubinetteria doccia"
+  ],
+  [
+   "rub-incasso",
+   "Arredo bagno > Rubinetteria > Rubinetteria doccia"
+  ],
+  [
+   "rub-vasca",
+   "Arredo bagno > Rubinetteria"
+  ],
+  [
+   "vasche",
+   "Arredo bagno > Vasca da bagno"
+  ],
+  [
+   "lavabi",
+   "Arredo bagno > Arredo > Lavabi"
+  ],
+  [
+   "specchi",
+   "Arredo bagno > Arredo > Specchi"
+  ],
+  [
+   "mobili-bagno",
+   "Arredo bagno > Arredo > Mobili bagno"
+  ],
+  [
+   "termoarredi",
+   "Arredo bagno > Arredo > Termoarredi"
+  ],
+  [
+   "accessori-bagno",
+   "Arredo bagno > Arredo > Accessori bagno"
+  ],
+  [
+   "rubinetteria",
+   "Arredo bagno > Rubinetteria"
+  ],
+  [
+   "sanitari",
+   "Arredo bagno > Sanitari"
+  ],
+  [
+   "doccia-vasca",
+   "Arredo bagno > Doccia"
+  ],
+  [
+   "dischi",
+   "Posa e manutenzione > Utensili > Dischi diamantati"
+  ],
+  [
+   "tagliapiastrelle",
+   "Posa e manutenzione > Utensili > Tagliapiastrelle manuali"
+  ],
+  [
+   "segatrici",
+   "Posa e manutenzione > Utensili > Segatrici elettriche"
+  ],
+  [
+   "foratura",
+   "Posa e manutenzione > Utensili > Foratura piastrelle"
+  ],
+  [
+   "battipiastrelle",
+   "Posa e manutenzione > Utensili > Battipiastrelle e staggie vibranti"
+  ],
+  [
+   "posa-grandi-formati",
+   "Posa e manutenzione > Utensili > Attrezzature per grandi formati"
+  ],
+  [
+   "posa-colla",
+   "Posa e manutenzione > Utensili > Attrezzi per posa a colla"
+  ],
+  [
+   "stuccatura",
+   "Posa e manutenzione > Utensili > Attrezzi per stuccatura fughe"
+  ],
+  [
+   "vaschette",
+   "Posa e manutenzione > Utensili > Vaschette, frattazzi e spugne"
+  ],
+  [
+   "monospazzole",
+   "Posa e manutenzione > Utensili > Monospazzole e accessori"
+  ],
+  [
+   "ginocchiere",
+   "Posa e manutenzione > Utensili > Ginocchiere e attrezzi vari"
+  ],
+  [
+   "lavorazioni-speciali",
+   "Posa e manutenzione > Utensili > Macchine per lavorazioni speciali"
+  ],
+  [
+   "ut-rems",
+   "Posa e manutenzione > Utensili > Utensili per idraulica"
+  ],
+  [
+   "ut-utensili",
+   "Posa e manutenzione > Utensili > Utensili per idraulica"
+  ],
+  [
+   "utensili-idraulica",
+   "Posa e manutenzione > Utensili > Utensili per idraulica"
+  ],
+  [
+   "ed-malte",
+   "Posa e manutenzione > Edilizia > Malte e ripristino calcestruzzo"
+  ],
+  [
+   "ed-rinforzo",
+   "Posa e manutenzione > Edilizia > Rinforzo strutturale"
+  ],
+  [
+   "ed-intonaci",
+   "Posa e manutenzione > Edilizia > Intonaci e rasanti"
+  ],
+  [
+   "ed-cappotto",
+   "Posa e manutenzione > Edilizia > Isolamento termico a cappotto"
+  ],
+  [
+   "ed-acustico",
+   "Posa e manutenzione > Edilizia > Isolamento acustico"
+  ],
+  [
+   "ed-resine",
+   "Posa e manutenzione > Edilizia > Pavimentazioni in resina e cementizie"
+  ],
+  [
+   "ed-pitture",
+   "Posa e manutenzione > Edilizia > Pitture e rivestimenti murali"
+  ],
+  [
+   "ed-ancoranti",
+   "Posa e manutenzione > Edilizia > Ancoranti e fissaggi chimici"
+  ],
+  [
+   "ed-altro",
+   "Posa e manutenzione > Edilizia > Altri prodotti per l'edilizia"
+  ],
+  [
+   "edilizia",
+   "Posa e manutenzione > Edilizia"
+  ],
+  [
+   "mosaici",
+   "Rivestimenti > Mosaici"
+  ],
+  [
+   "riv-mosaici",
+   "Rivestimenti > Mosaici"
+  ],
+  [
+   "gres-battiscopa",
+   "Pavimenti > Gres porcellanato > Battiscopa"
+  ],
+  [
+   "est-2cm",
+   "Pavimenti > Gres spessore 2cm"
+  ],
+  [
+   "gres-travertino",
+   "Pavimenti > Gres porcellanato > Effetto Travertino"
+  ],
+  [
+   "gres-cotto",
+   "Pavimenti > Gres porcellanato > Effetto Cotto"
+  ],
+  [
+   "gres-legno",
+   "Pavimenti > Gres porcellanato > Effetto Legno"
+  ],
+  [
+   "gres-marmo",
+   "Pavimenti > Gres porcellanato > Effetto Marmo"
+  ],
+  [
+   "gres-cemento",
+   "Pavimenti > Gres porcellanato > Effetto Cemento"
+  ],
+  [
+   "gres-resina",
+   "Pavimenti > Gres porcellanato > Effetto Resina"
+  ],
+  [
+   "gres-pietra",
+   "Pavimenti > Gres porcellanato > Effetto Pietra"
+  ],
+  [
+   "gres",
+   "Pavimenti > Gres porcellanato"
+  ],
+  [
+   "spc-legno",
+   "Pavimenti > SPC > Effetto Legno"
+  ],
+  [
+   "spc-pietra",
+   "Pavimenti > SPC > Effetto pietra"
+  ],
+  [
+   "lvt-autoposante",
+   "Pavimenti > LVT"
+  ],
+  [
+   "lvt-incollo",
+   "Pavimenti > LVT"
+  ],
+  [
+   "lvt-incastro",
+   "Pavimenti > LVT"
+  ],
+  [
+   "parquet",
+   "Pavimenti > Parquet"
+  ],
+  [
+   "laminato",
+   "Pavimenti > Laminato"
+  ],
+  [
+   "battiscopa",
+   "Pavimenti > Battiscopa e profili"
+  ],
+  [
+   "profili",
+   "Pavimenti > Battiscopa e profili"
+  ],
+  [
+   "battiscopa-profili",
+   "Pavimenti > Battiscopa e profili"
+  ],
+  [
+   "esterni",
+   "Pavimenti > Antiscivolo da esterno"
+  ],
+  [
+   "dec-listelli",
+   "Rivestimenti > Decorativo > Listelli e Decori"
+  ],
+  [
+   "riv-decorativi",
+   "Rivestimenti > Decorativo"
+  ],
+  [
+   "riv-cemento",
+   "Rivestimenti > Moderno > Effetto Cemento"
+  ],
+  [
+   "riv-marmo",
+   "Rivestimenti > Moderno > Effetto marmo"
+  ],
+  [
+   "riv-legno",
+   "Rivestimenti > Moderno > Effetto legno"
+  ],
+  [
+   "riv-pietra",
+   "Rivestimenti > Moderno > Effetto pietra"
+  ],
+  [
+   "riv-tinta",
+   "Rivestimenti > Moderno > Tinta unita"
+  ],
+  [
+   "riv-lastre",
+   "Rivestimenti > Gres porcellanato"
+  ],
+  [
+   "grandi-lastre",
+   "Pavimenti > Gres porcellanato"
+  ],
+  [
+   "rivestimenti",
+   "Rivestimenti > Moderno"
+  ],
+  [
+   "pavimenti",
+   "Pavimenti"
+  ],
+  [
+   "mobili-lavabi",
+   "Arredo bagno > Arredo"
+  ],
+  [
+   "accessori-termoarredi",
+   "Arredo bagno > Arredo"
+  ],
+  [
+   "posa-attrezzi",
+   "Posa e manutenzione"
+  ],
+  [
+   "id-valvole-sfera",
+   "Idraulica > Raccordi e valvole > Valvole a sfera"
+  ],
+  [
+   "id-raccordi-ottone",
+   "Idraulica > Raccordi e valvole > Raccordi filettati e di congiunzione"
+  ],
+  [
+   "id-raccordi-multistrato",
+   "Idraulica > Raccordi e valvole > Raccordi per multistrato e rame"
+  ],
+  [
+   "id-raccordi-polietilene",
+   "Idraulica > Raccordi e valvole > Raccordi per polietilene"
+  ],
+  [
+   "id-valvole-rubinetti",
+   "Idraulica > Raccordi e valvole > Valvole, rubinetti e ritegni"
+  ],
+  [
+   "id-tubo-rame",
+   "Idraulica > Tubi > Tubo rame e isolante"
+  ],
+  [
+   "id-tubo-multistrato",
+   "Idraulica > Tubi > Tubo multistrato"
+  ],
+  [
+   "id-tubo-polietilene",
+   "Idraulica > Tubi > Tubo polietilene e acciaio"
+  ],
+  [
+   "id-tubi-scarico",
+   "Idraulica > Scarichi e sifoni > Tubi e raccordi di scarico"
+  ],
+  [
+   "id-sifoni-pilette",
+   "Idraulica > Scarichi e sifoni > Sifoni e pilette"
+  ],
+  [
+   "id-canalette",
+   "Idraulica > Scarichi e sifoni > Canalette e piletta doccia"
+  ],
+  [
+   "id-curve-wc",
+   "Idraulica > Scarichi e sifoni > Curve e accessori WC"
+  ],
+  [
+   "id-collettori",
+   "Idraulica > Impianto e radiatori > Collettori"
+  ],
+  [
+   "id-valvole-radiatori",
+   "Idraulica > Impianto e radiatori > Valvole e detentori per radiatori"
+  ],
+  [
+   "id-valvole-zona",
+   "Idraulica > Impianto e radiatori > Valvole di zona ed elettrovalvole"
+  ],
+  [
+   "id-riduttori-contatori",
+   "Idraulica > Impianto e radiatori > Riduttori di pressione e contatori"
+  ],
+  [
+   "id-incasso",
+   "Idraulica > Impianto e radiatori > Cassette e valvole da incasso"
+  ],
+  [
+   "id-antincendio",
+   "Idraulica > Impianto e radiatori > Antincendio"
+  ],
+  [
+   "id-flessibili",
+   "Idraulica > Minuteria e fissaggio > Flessibili e tubi estensibili"
+  ],
+  [
+   "id-cannette",
+   "Idraulica > Minuteria e fissaggio > Cannette, canotti e rosoni"
+  ],
+  [
+   "id-ricambi",
+   "Idraulica > Minuteria e fissaggio > Aeratori, guarnizioni e ricambi"
+  ],
+  [
+   "id-fissaggi",
+   "Idraulica > Minuteria e fissaggio > Fissaggi e collari"
+  ],
+  [
+   "id-sigillanti",
+   "Idraulica > Minuteria e fissaggio > Sigillanti e prodotti per impianti"
+  ],
+  [
+   "id-irrigazione",
+   "Idraulica > Giardino > Irrigazione"
+  ],
+  [
+   "id-tubi-giardino",
+   "Idraulica > Giardino > Tubi e avvolgitubo"
+  ],
+  [
+   "id-rubinetti-giardino",
+   "Idraulica > Giardino > Rubinetti e docce da giardino"
+  ],
+  [
+   "id-raccordi-valvole",
+   "Idraulica > Raccordi e valvole"
+  ],
+  [
+   "id-tubi",
+   "Idraulica > Tubi"
+  ],
+  [
+   "id-scarichi",
+   "Idraulica > Scarichi e sifoni"
+  ],
+  [
+   "id-impianto",
+   "Idraulica > Impianto e radiatori"
+  ],
+  [
+   "id-minuteria",
+   "Idraulica > Minuteria e fissaggio"
+  ],
+  [
+   "id-giardino",
+   "Idraulica > Giardino"
+  ],
+  [
+   "idraulica",
+   "Idraulica"
+  ],
+  [
+   "rc-caldaie-gas",
+   "Riscaldamento e clima > Caldaie e scaldabagni > Caldaie"
+  ],
+  [
+   "rc-scaldabagni-gas",
+   "Riscaldamento e clima > Caldaie e scaldabagni > Scaldabagni a gas"
+  ],
+  [
+   "rc-scaldabagni-elettrici",
+   "Riscaldamento e clima > Caldaie e scaldabagni > Scaldabagni elettrici e bollitori"
+  ],
+  [
+   "rc-accessori-caldaie",
+   "Riscaldamento e clima > Caldaie e scaldabagni > Accessori e scarico fumi"
+  ],
+  [
+   "rc-pompe-calore",
+   "Riscaldamento e clima > Pompe di calore e solare > Pompe di calore"
+  ],
+  [
+   "rc-solare",
+   "Riscaldamento e clima > Pompe di calore e solare > Solare termico"
+  ],
+  [
+   "rc-climatizzatori",
+   "Riscaldamento e clima > Climatizzazione > Climatizzatori"
+  ],
+  [
+   "rc-deumidificatori",
+   "Riscaldamento e clima > Climatizzazione > Deumidificatori e barriere d'aria"
+  ],
+  [
+   "rc-accessori-clima",
+   "Riscaldamento e clima > Climatizzazione > Accessori per il clima"
+  ],
+  [
+   "rc-stufe-camini",
+   "Riscaldamento e clima > Stufe e camini > Stufe e termocamini"
+  ],
+  [
+   "rc-fumisteria",
+   "Riscaldamento e clima > Stufe e camini > Canne fumarie e tubi stufa"
+  ],
+  [
+   "rc-termoregolazione",
+   "Riscaldamento e clima > Impianto e termoregolazione > Termostati e termoregolazione"
+  ],
+  [
+   "rc-componenti-impianto",
+   "Riscaldamento e clima > Impianto e termoregolazione > Valvole, vasi e componenti"
+  ],
+  [
+   "rc-ventilconvettori",
+   "Riscaldamento e clima > Impianto e termoregolazione > Ventilconvettori e radiatori a gas"
+  ],
+  [
+   "rc-trattamento-acque",
+   "Riscaldamento e clima > Trattamento acque > Addolcitori, filtri e dosatori"
+  ],
+  [
+   "rc-caldaie",
+   "Riscaldamento e clima > Caldaie e scaldabagni"
+  ],
+  [
+   "rc-pompe-solare",
+   "Riscaldamento e clima > Pompe di calore e solare"
+  ],
+  [
+   "rc-clima",
+   "Riscaldamento e clima > Climatizzazione"
+  ],
+  [
+   "rc-stufe",
+   "Riscaldamento e clima > Stufe e camini"
+  ],
+  [
+   "rc-impianto",
+   "Riscaldamento e clima > Impianto e termoregolazione"
+  ],
+  [
+   "rc-acqua",
+   "Riscaldamento e clima > Trattamento acque"
+  ],
+  [
+   "riscaldamento-clima",
+   "Riscaldamento e clima"
+  ],
+  [
+   "cl-lavelli",
+   "Cucina e lavanderia > Lavelli"
+  ],
+  [
+   "cl-mobili-lavatoi",
+   "Cucina e lavanderia > Lavatoi e mobili"
+  ],
+  [
+   "cl-pozzetti",
+   "Cucina e lavanderia > Pozzetti e chiusini"
+  ],
+  [
+   "cucina-lavanderia",
+   "Cucina e lavanderia"
+  ],
+  [
+   "bagno",
+   "Arredo bagno"
+  ],
+  [
+   "posa-manutenzione",
+   "Posa e manutenzione"
+  ]
+ ],
+ "nomi": {
+  "Arredo bagno": {
+   "en": "Bathroom",
+   "fr": "Salle de bains",
+   "de": "Badausstattung",
+   "es": "Baño"
+  },
+  "Arredo bagno > Arredo": {
+   "en": "Bathroom > Furniture",
+   "fr": "Salle de bains > Mobilier",
+   "de": "Badausstattung > Möbel",
+   "es": "Baño > Muebles"
+  },
+  "Arredo bagno > Arredo > Accessori bagno": {
+   "en": "Bathroom > Furniture > Bathroom accessories",
+   "fr": "Salle de bains > Mobilier > Accessoires de salle de bains",
+   "de": "Badausstattung > Möbel > Badzubehör",
+   "es": "Baño > Muebles > Accesorios de baño"
+  },
+  "Arredo bagno > Arredo > Lavabi": {
+   "en": "Bathroom > Furniture > Washbasins",
+   "fr": "Salle de bains > Mobilier > Lavabos",
+   "de": "Badausstattung > Möbel > Waschbecken",
+   "es": "Baño > Muebles > Lavabos"
+  },
+  "Arredo bagno > Arredo > Mobili bagno": {
+   "en": "Bathroom > Furniture > Bathroom furniture",
+   "fr": "Salle de bains > Mobilier > Meubles de salle de bains",
+   "de": "Badausstattung > Möbel > Badmöbel",
+   "es": "Baño > Muebles > Muebles de baño"
+  },
+  "Arredo bagno > Arredo > Specchi": {
+   "en": "Bathroom > Furniture > Mirrors",
+   "fr": "Salle de bains > Mobilier > Miroirs",
+   "de": "Badausstattung > Möbel > Spiegel",
+   "es": "Baño > Muebles > Espejos"
+  },
+  "Arredo bagno > Arredo > Termoarredi": {
+   "en": "Bathroom > Furniture > Decorative radiators",
+   "fr": "Salle de bains > Mobilier > Radiateurs décoratifs",
+   "de": "Badausstattung > Möbel > Dekorative Heizkörper",
+   "es": "Baño > Muebles > Radiadores decorativos"
+  },
+  "Arredo bagno > Doccia": {
+   "en": "Bathroom > Shower",
+   "fr": "Salle de bains > Douche",
+   "de": "Badausstattung > Dusche",
+   "es": "Baño > Ducha"
+  },
+  "Arredo bagno > Doccia > Box Doccia": {
+   "en": "Bathroom > Shower > Shower enclosures",
+   "fr": "Salle de bains > Douche > Cabine de douche",
+   "de": "Badausstattung > Dusche > Duschkabine",
+   "es": "Baño > Ducha > Cabina de ducha"
+  },
+  "Arredo bagno > Doccia > Canalina di scarico": {
+   "en": "Bathroom > Shower > Shower drains",
+   "fr": "Salle de bains > Douche > Caniveaux de douche",
+   "de": "Badausstattung > Dusche > Duschrinnen",
+   "es": "Baño > Ducha > Canaletas de ducha"
+  },
+  "Arredo bagno > Doccia > Piatti Doccia": {
+   "en": "Bathroom > Shower > Shower trays",
+   "fr": "Salle de bains > Douche > Receveurs de douche",
+   "de": "Badausstattung > Dusche > Duschwannen",
+   "es": "Baño > Ducha > Platos de ducha"
+  },
+  "Arredo bagno > Doccia > Piatti Doccia > 100x70cm": {
+   "en": "Bathroom > Shower > Shower trays > 100x70cm",
+   "fr": "Salle de bains > Douche > Receveurs de douche > 100x70cm",
+   "de": "Badausstattung > Dusche > Duschwannen > 100x70cm",
+   "es": "Baño > Ducha > Platos de ducha > 100x70cm"
+  },
+  "Arredo bagno > Doccia > Piatti Doccia > 100x80cm": {
+   "en": "Bathroom > Shower > Shower trays > 100x80cm",
+   "fr": "Salle de bains > Douche > Receveurs de douche > 100x80cm",
+   "de": "Badausstattung > Dusche > Duschwannen > 100x80cm",
+   "es": "Baño > Ducha > Platos de ducha > 100x80cm"
+  },
+  "Arredo bagno > Doccia > Piatti Doccia > 120x70cm": {
+   "en": "Bathroom > Shower > Shower trays > 120x70cm",
+   "fr": "Salle de bains > Douche > Receveurs de douche > 120x70cm",
+   "de": "Badausstattung > Dusche > Duschwannen > 120x70cm",
+   "es": "Baño > Ducha > Platos de ducha > 120x70cm"
+  },
+  "Arredo bagno > Doccia > Piatti Doccia > 120x80cm": {
+   "en": "Bathroom > Shower > Shower trays > 120x80cm",
+   "fr": "Salle de bains > Douche > Receveurs de douche > 120x80cm",
+   "de": "Badausstattung > Dusche > Duschwannen > 120x80cm",
+   "es": "Baño > Ducha > Platos de ducha > 120x80cm"
+  },
+  "Arredo bagno > Doccia > Piatti Doccia > 140x70cm": {
+   "en": "Bathroom > Shower > Shower trays > 140x70cm",
+   "fr": "Salle de bains > Douche > Receveurs de douche > 140x70cm",
+   "de": "Badausstattung > Dusche > Duschwannen > 140x70cm",
+   "es": "Baño > Ducha > Platos de ducha > 140x70cm"
+  },
+  "Arredo bagno > Doccia > Piatti Doccia > 140x80cm": {
+   "en": "Bathroom > Shower > Shower trays > 140x80cm",
+   "fr": "Salle de bains > Douche > Receveurs de douche > 140x80cm",
+   "de": "Badausstattung > Dusche > Duschwannen > 140x80cm",
+   "es": "Baño > Ducha > Platos de ducha > 140x80cm"
+  },
+  "Arredo bagno > Doccia > Piatti Doccia > 80x80cm": {
+   "en": "Bathroom > Shower > Shower trays > 80x80cm",
+   "fr": "Salle de bains > Douche > Receveurs de douche > 80x80cm",
+   "de": "Badausstattung > Dusche > Duschwannen > 80x80cm",
+   "es": "Baño > Ducha > Platos de ducha > 80x80cm"
+  },
+  "Arredo bagno > Doccia > Piatti Doccia > 90x70cm": {
+   "en": "Bathroom > Shower > Shower trays > 90x70cm",
+   "fr": "Salle de bains > Douche > Receveurs de douche > 90x70cm",
+   "de": "Badausstattung > Dusche > Duschwannen > 90x70cm",
+   "es": "Baño > Ducha > Platos de ducha > 90x70cm"
+  },
+  "Arredo bagno > Doccia > Piatti Doccia > Ceramica": {
+   "en": "Bathroom > Shower > Shower trays > Ceramic",
+   "fr": "Salle de bains > Douche > Receveurs de douche > Céramique",
+   "de": "Badausstattung > Dusche > Duschwannen > Keramik",
+   "es": "Baño > Ducha > Platos de ducha > Cerámica"
+  },
+  "Arredo bagno > Rubinetteria": {
+   "en": "Bathroom > Taps",
+   "fr": "Salle de bains > Robinetterie",
+   "de": "Badausstattung > Armaturen",
+   "es": "Baño > Grifería"
+  },
+  "Arredo bagno > Rubinetteria > Cucina": {
+   "en": "Bathroom > Taps > Kitchen",
+   "fr": "Salle de bains > Robinetterie > Cuisine",
+   "de": "Badausstattung > Armaturen > Küche",
+   "es": "Baño > Grifería > Cocina"
+  },
+  "Arredo bagno > Rubinetteria > Ricambi": {
+   "en": "Bathroom > Taps > Spare parts",
+   "fr": "Salle de bains > Robinetterie > Pièces détachées",
+   "de": "Badausstattung > Armaturen > Ersatzteile",
+   "es": "Baño > Grifería > Recambios"
+  },
+  "Arredo bagno > Rubinetteria > Rubinetteria bidet": {
+   "en": "Bathroom > Taps > Bidet taps",
+   "fr": "Salle de bains > Robinetterie > Robinetterie de bidet",
+   "de": "Badausstattung > Armaturen > Bidet-Armaturen",
+   "es": "Baño > Grifería > Grifería de bidé"
+  },
+  "Arredo bagno > Rubinetteria > Rubinetteria doccia": {
+   "en": "Bathroom > Taps > Shower taps",
+   "fr": "Salle de bains > Robinetterie > Robinetterie de douche",
+   "de": "Badausstattung > Armaturen > Duscharmaturen",
+   "es": "Baño > Grifería > Grifería de ducha"
+  },
+  "Arredo bagno > Rubinetteria > Rubinetteria lavabo": {
+   "en": "Bathroom > Taps > Basin taps",
+   "fr": "Salle de bains > Robinetterie > Robinetterie de lavabo",
+   "de": "Badausstattung > Armaturen > Waschtischarmaturen",
+   "es": "Baño > Grifería > Grifería de lavabo"
+  },
+  "Arredo bagno > Sanitari": {
+   "en": "Bathroom > Sanitaryware",
+   "fr": "Salle de bains > Sanitaires",
+   "de": "Badausstattung > Sanitär",
+   "es": "Baño > Sanitarios"
+  },
+  "Arredo bagno > Sanitari > Cassette risciacquo": {
+   "en": "Bathroom > Sanitaryware > Flush cisterns",
+   "fr": "Salle de bains > Sanitaires > Réservoirs de chasse",
+   "de": "Badausstattung > Sanitär > Spülkästen",
+   "es": "Baño > Sanitarios > Cisternas"
+  },
+  "Arredo bagno > Sanitari > Disabili": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad",
+   "es": "Baño > Sanitarios > Baño accesible"
+  },
+  "Arredo bagno > Sanitari > Disabili > Accessori bagno": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Bathroom accessories",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Accessoires de salle de bain",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Badzubehör",
+   "es": "Baño > Sanitarios > Baño accesible > Accesorios de baño"
+  },
+  "Arredo bagno > Sanitari > Disabili > Accessori per WC": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Toilet accessories",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Accessoires WC",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > WC-Zubehör",
+   "es": "Baño > Sanitarios > Baño accesible > Accesorios para inodoro"
+  },
+  "Arredo bagno > Sanitari > Disabili > Ausili estraibili": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Removable aids",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Aides amovibles",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Abnehmbare Hilfsmittel",
+   "es": "Baño > Sanitarios > Baño accesible > Ayudas extraíbles"
+  },
+  "Arredo bagno > Sanitari > Disabili > Barre ribaltabili e fisse": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Hinged and fixed support rails",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Barres relevables et fixes",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Klapp- und Stützgriffe",
+   "es": "Baño > Sanitarios > Baño accesible > Barras abatibles y fijas"
+  },
+  "Arredo bagno > Sanitari > Disabili > Box, piatti doccia e reggitenda": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Shower enclosures, trays and curtain rails",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Cabines, receveurs de douche et barres de rideau",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Duschkabinen, Duschwannen und Vorhangstangen",
+   "es": "Baño > Sanitarios > Baño accesible > Mamparas, platos de ducha y barras de cortina"
+  },
+  "Arredo bagno > Sanitari > Disabili > Corrimano componibili": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Modular handrails",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Mains courantes modulaires",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Modulare Handläufe",
+   "es": "Baño > Sanitarios > Baño accesible > Pasamanos modulares"
+  },
+  "Arredo bagno > Sanitari > Disabili > Docce e lavaocchi d'emergenza": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Emergency showers and eyewashes",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Douches et lave-yeux de sécurité",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Notduschen und Augenduschen",
+   "es": "Baño > Sanitarios > Baño accesible > Duchas y lavaojos de emergencia"
+  },
+  "Arredo bagno > Sanitari > Disabili > Lavabi e accessori lavabo": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Washbasins and accessories",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Lavabos et accessoires",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Waschtische und Zubehör",
+   "es": "Baño > Sanitarios > Baño accesible > Lavabos y accesorios"
+  },
+  "Arredo bagno > Sanitari > Disabili > Maniglioni e angolari": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Grab rails and corner rails",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Barres d'appui et barres d'angle",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Haltegriffe und Winkelgriffe",
+   "es": "Baño > Sanitarios > Baño accesible > Asideros y barras de esquina"
+  },
+  "Arredo bagno > Sanitari > Disabili > Rubinetteria": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Taps and mixers",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Robinetterie",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Armaturen",
+   "es": "Baño > Sanitarios > Baño accesible > Grifería"
+  },
+  "Arredo bagno > Sanitari > Disabili > Saliscendi doccia": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Shower riser rails",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Barres de douche",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Brausestangen mit Haltegriff",
+   "es": "Baño > Sanitarios > Baño accesible > Barras de ducha"
+  },
+  "Arredo bagno > Sanitari > Disabili > Seggiolini e sgabelli doccia": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Shower seats and stools",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Sièges et tabourets de douche",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Duschsitze und Duschhocker",
+   "es": "Baño > Sanitarios > Baño accesible > Asientos y taburetes de ducha"
+  },
+  "Arredo bagno > Sanitari > Disabili > Specchi": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Mirrors",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Miroirs",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Spiegel",
+   "es": "Baño > Sanitarios > Baño accesible > Espejos"
+  },
+  "Arredo bagno > Sanitari > Disabili > Vasche con sportello": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Walk-in bathtubs",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > Baignoires à porte",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > Badewannen mit Tür",
+   "es": "Baño > Sanitarios > Baño accesible > Bañeras con puerta"
+  },
+  "Arredo bagno > Sanitari > Disabili > WC, bidet e pareti attrezzate": {
+   "en": "Bathroom > Sanitaryware > Accessible bathroom > Toilets, bidets and equipped walls",
+   "fr": "Salle de bains > Sanitaires > Salle de bains PMR > WC, bidets et parois équipées",
+   "de": "Badausstattung > Sanitär > Barrierefreies Bad > WCs, Bidets und Installationswände",
+   "es": "Baño > Sanitarios > Baño accesible > Inodoros, bidés y paredes equipadas"
+  },
+  "Arredo bagno > Sanitari > Filomuro": {
+   "en": "Bathroom > Sanitaryware > Back-to-wall",
+   "fr": "Salle de bains > Sanitaires > Adossés au mur",
+   "de": "Badausstattung > Sanitär > Wandbündig",
+   "es": "Baño > Sanitarios > Adosados a pared"
+  },
+  "Arredo bagno > Sanitari > Hatria Pure Vortex": {
+   "en": "Bathroom > Sanitaryware > Hatria Pure Vortex",
+   "fr": "Salle de bains > Sanitaires > Hatria Pure Vortex",
+   "de": "Badausstattung > Sanitär > Hatria Pure Vortex",
+   "es": "Baño > Sanitarios > Hatria Pure Vortex"
+  },
+  "Arredo bagno > Sanitari > Sedili": {
+   "en": "Bathroom > Sanitaryware > Toilet seats",
+   "fr": "Salle de bains > Sanitaires > Abattants",
+   "de": "Badausstattung > Sanitär > WC-Sitze",
+   "es": "Baño > Sanitarios > Asientos de inodoro"
+  },
+  "Arredo bagno > Sanitari > Sospesi": {
+   "en": "Bathroom > Sanitaryware > Wall-hung",
+   "fr": "Salle de bains > Sanitaires > Suspendus",
+   "de": "Badausstattung > Sanitär > Wandhängend",
+   "es": "Baño > Sanitarios > Suspendidos"
+  },
+  "Arredo bagno > Sanitari > Staffe fissaggio": {
+   "en": "Bathroom > Sanitaryware > Fixing brackets",
+   "fr": "Salle de bains > Sanitaires > Supports de fixation",
+   "de": "Badausstattung > Sanitär > Befestigungsklammern",
+   "es": "Baño > Sanitarios > Soportes de fijación"
+  },
+  "Arredo bagno > Sanitari > Traslati": {
+   "en": "Bathroom > Sanitaryware > Offset toilets",
+   "fr": "Salle de bains > Sanitaires > WC à sortie décalée",
+   "de": "Badausstattung > Sanitär > WC mit versetztem Abgang",
+   "es": "Baño > Sanitarios > Inodoros con salida desplazada"
+  },
+  "Arredo bagno > Vasca da bagno": {
+   "en": "Bathroom > Bathtub",
+   "fr": "Salle de bains > Baignoire",
+   "de": "Badausstattung > Badewanne",
+   "es": "Baño > Bañera"
+  },
+  "Cucina e lavanderia": {
+   "en": "Kitchen and laundry",
+   "fr": "Cuisine et buanderie",
+   "de": "Küche und Waschraum",
+   "es": "Cocina y lavandería"
+  },
+  "Cucina e lavanderia > Lavatoi e mobili": {
+   "en": "Kitchen and laundry > Utility sinks and cabinets",
+   "fr": "Cuisine et buanderie > Bacs à laver et meubles",
+   "de": "Küche und Waschraum > Waschbecken und Schränke",
+   "es": "Cocina y lavandería > Lavaderos y muebles"
+  },
+  "Cucina e lavanderia > Lavelli": {
+   "en": "Kitchen and laundry > Sinks",
+   "fr": "Cuisine et buanderie > Éviers",
+   "de": "Küche und Waschraum > Spülen",
+   "es": "Cocina y lavandería > Fregaderos"
+  },
+  "Cucina e lavanderia > Pozzetti e chiusini": {
+   "en": "Kitchen and laundry > Drain pits and covers",
+   "fr": "Cuisine et buanderie > Regards et tampons",
+   "de": "Küche und Waschraum > Schächte und Abdeckungen",
+   "es": "Cocina y lavandería > Arquetas y tapas"
+  },
+  "Idraulica": {
+   "en": "Plumbing",
+   "fr": "Plomberie",
+   "de": "Sanitärinstallation",
+   "es": "Fontanería"
+  },
+  "Idraulica > Giardino": {
+   "en": "Plumbing > Garden",
+   "fr": "Plomberie > Jardin",
+   "de": "Sanitärinstallation > Garten",
+   "es": "Fontanería > Jardín"
+  },
+  "Idraulica > Giardino > Irrigazione": {
+   "en": "Plumbing > Garden > Irrigation",
+   "fr": "Plomberie > Jardin > Arrosage",
+   "de": "Sanitärinstallation > Garten > Bewässerung",
+   "es": "Fontanería > Jardín > Riego"
+  },
+  "Idraulica > Giardino > Rubinetti e docce da giardino": {
+   "en": "Plumbing > Garden > Garden taps and showers",
+   "fr": "Plomberie > Jardin > Robinets et douches de jardin",
+   "de": "Sanitärinstallation > Garten > Gartenhähne und -duschen",
+   "es": "Fontanería > Jardín > Grifos y duchas de jardín"
+  },
+  "Idraulica > Giardino > Tubi e avvolgitubo": {
+   "en": "Plumbing > Garden > Hoses and hose reels",
+   "fr": "Plomberie > Jardin > Tuyaux et dévidoirs",
+   "de": "Sanitärinstallation > Garten > Schläuche und Schlauchwagen",
+   "es": "Fontanería > Jardín > Mangueras y enrolladores"
+  },
+  "Idraulica > Impianto e radiatori": {
+   "en": "Plumbing > System and radiators",
+   "fr": "Plomberie > Installation et radiateurs",
+   "de": "Sanitärinstallation > Anlage und Heizkörper",
+   "es": "Fontanería > Instalación y radiadores"
+  },
+  "Idraulica > Impianto e radiatori > Antincendio": {
+   "en": "Plumbing > System and radiators > Fire protection",
+   "fr": "Plomberie > Installation et radiateurs > Protection incendie",
+   "de": "Sanitärinstallation > Anlage und Heizkörper > Brandschutz",
+   "es": "Fontanería > Instalación y radiadores > Contra incendios"
+  },
+  "Idraulica > Impianto e radiatori > Cassette e valvole da incasso": {
+   "en": "Plumbing > System and radiators > Concealed boxes and valves",
+   "fr": "Plomberie > Installation et radiateurs > Coffrets et vannes à encastrer",
+   "de": "Sanitärinstallation > Anlage und Heizkörper > Unterputzkästen und -ventile",
+   "es": "Fontanería > Instalación y radiadores > Cajas y válvulas empotrables"
+  },
+  "Idraulica > Impianto e radiatori > Collettori": {
+   "en": "Plumbing > System and radiators > Manifolds",
+   "fr": "Plomberie > Installation et radiateurs > Collecteurs",
+   "de": "Sanitärinstallation > Anlage und Heizkörper > Verteiler",
+   "es": "Fontanería > Instalación y radiadores > Colectores"
+  },
+  "Idraulica > Impianto e radiatori > Riduttori di pressione e contatori": {
+   "en": "Plumbing > System and radiators > Pressure reducers and water meters",
+   "fr": "Plomberie > Installation et radiateurs > Réducteurs de pression et compteurs",
+   "de": "Sanitärinstallation > Anlage und Heizkörper > Druckminderer und Wasserzähler",
+   "es": "Fontanería > Instalación y radiadores > Reductores de presión y contadores"
+  },
+  "Idraulica > Impianto e radiatori > Valvole di zona ed elettrovalvole": {
+   "en": "Plumbing > System and radiators > Zone valves and solenoid valves",
+   "fr": "Plomberie > Installation et radiateurs > Vannes de zone et électrovannes",
+   "de": "Sanitärinstallation > Anlage und Heizkörper > Zonenventile und Magnetventile",
+   "es": "Fontanería > Instalación y radiadores > Válvulas de zona y electroválvulas"
+  },
+  "Idraulica > Impianto e radiatori > Valvole e detentori per radiatori": {
+   "en": "Plumbing > System and radiators > Radiator valves and lockshields",
+   "fr": "Plomberie > Installation et radiateurs > Robinets et tés de réglage",
+   "de": "Sanitärinstallation > Anlage und Heizkörper > Heizkörperventile und Rücklaufverschraubungen",
+   "es": "Fontanería > Instalación y radiadores > Válvulas y detentores para radiadores"
+  },
+  "Idraulica > Minuteria e fissaggio": {
+   "en": "Plumbing > Small parts and fixings",
+   "fr": "Plomberie > Petites pièces et fixations",
+   "de": "Sanitärinstallation > Kleinteile und Befestigung",
+   "es": "Fontanería > Pequeño material y fijación"
+  },
+  "Idraulica > Minuteria e fissaggio > Aeratori, guarnizioni e ricambi": {
+   "en": "Plumbing > Small parts and fixings > Aerators, gaskets and spares",
+   "fr": "Plomberie > Petites pièces et fixations > Aérateurs, joints et pièces détachées",
+   "de": "Sanitärinstallation > Kleinteile und Befestigung > Strahlregler, Dichtungen und Ersatzteile",
+   "es": "Fontanería > Pequeño material y fijación > Aireadores, juntas y recambios"
+  },
+  "Idraulica > Minuteria e fissaggio > Cannette, canotti e rosoni": {
+   "en": "Plumbing > Small parts and fixings > Tubes, extensions and rosettes",
+   "fr": "Plomberie > Petites pièces et fixations > Tubes, rallonges et rosaces",
+   "de": "Sanitärinstallation > Kleinteile und Befestigung > Röhrchen, Verlängerungen und Rosetten",
+   "es": "Fontanería > Pequeño material y fijación > Tubos, prolongaciones y embellecedores"
+  },
+  "Idraulica > Minuteria e fissaggio > Fissaggi e collari": {
+   "en": "Plumbing > Small parts and fixings > Fixings and pipe clamps",
+   "fr": "Plomberie > Petites pièces et fixations > Fixations et colliers",
+   "de": "Sanitärinstallation > Kleinteile und Befestigung > Befestigungen und Rohrschellen",
+   "es": "Fontanería > Pequeño material y fijación > Fijaciones y abrazaderas"
+  },
+  "Idraulica > Minuteria e fissaggio > Flessibili e tubi estensibili": {
+   "en": "Plumbing > Small parts and fixings > Flexible and extendable hoses",
+   "fr": "Plomberie > Petites pièces et fixations > Flexibles et tubes extensibles",
+   "de": "Sanitärinstallation > Kleinteile und Befestigung > Flexschläuche und Ausziehrohre",
+   "es": "Fontanería > Pequeño material y fijación > Latiguillos y tubos extensibles"
+  },
+  "Idraulica > Minuteria e fissaggio > Sigillanti e prodotti per impianti": {
+   "en": "Plumbing > Small parts and fixings > Sealants and system products",
+   "fr": "Plomberie > Petites pièces et fixations > Mastics et produits pour installations",
+   "de": "Sanitärinstallation > Kleinteile und Befestigung > Dichtmittel und Anlagenprodukte",
+   "es": "Fontanería > Pequeño material y fijación > Selladores y productos para instalaciones"
+  },
+  "Idraulica > Raccordi e valvole": {
+   "en": "Plumbing > Fittings and valves",
+   "fr": "Plomberie > Raccords et vannes",
+   "de": "Sanitärinstallation > Fittings und Ventile",
+   "es": "Fontanería > Racores y válvulas"
+  },
+  "Idraulica > Raccordi e valvole > Raccordi filettati e di congiunzione": {
+   "en": "Plumbing > Fittings and valves > Threaded and union fittings",
+   "fr": "Plomberie > Raccords et vannes > Raccords filetés et de jonction",
+   "de": "Sanitärinstallation > Fittings und Ventile > Gewinde- und Verbindungsfittings",
+   "es": "Fontanería > Racores y válvulas > Racores roscados y de unión"
+  },
+  "Idraulica > Raccordi e valvole > Raccordi per multistrato e rame": {
+   "en": "Plumbing > Fittings and valves > Multilayer and copper fittings",
+   "fr": "Plomberie > Raccords et vannes > Raccords multicouche et cuivre",
+   "de": "Sanitärinstallation > Fittings und Ventile > Fittings für Mehrschicht und Kupfer",
+   "es": "Fontanería > Racores y válvulas > Racores para multicapa y cobre"
+  },
+  "Idraulica > Raccordi e valvole > Raccordi per polietilene": {
+   "en": "Plumbing > Fittings and valves > Polyethylene fittings",
+   "fr": "Plomberie > Raccords et vannes > Raccords pour polyéthylène",
+   "de": "Sanitärinstallation > Fittings und Ventile > Fittings für Polyethylen",
+   "es": "Fontanería > Racores y válvulas > Racores para polietileno"
+  },
+  "Idraulica > Raccordi e valvole > Valvole a sfera": {
+   "en": "Plumbing > Fittings and valves > Ball valves",
+   "fr": "Plomberie > Raccords et vannes > Vannes à bille",
+   "de": "Sanitärinstallation > Fittings und Ventile > Kugelhähne",
+   "es": "Fontanería > Racores y válvulas > Válvulas de bola"
+  },
+  "Idraulica > Raccordi e valvole > Valvole, rubinetti e ritegni": {
+   "en": "Plumbing > Fittings and valves > Valves, taps and check valves",
+   "fr": "Plomberie > Raccords et vannes > Vannes, robinets et clapets",
+   "de": "Sanitärinstallation > Fittings und Ventile > Ventile, Hähne und Rückschlagventile",
+   "es": "Fontanería > Racores y válvulas > Válvulas, grifos y antirretornos"
+  },
+  "Idraulica > Scarichi e sifoni": {
+   "en": "Plumbing > Drains and traps",
+   "fr": "Plomberie > Évacuations et siphons",
+   "de": "Sanitärinstallation > Abflüsse und Siphons",
+   "es": "Fontanería > Desagües y sifones"
+  },
+  "Idraulica > Scarichi e sifoni > Canalette e piletta doccia": {
+   "en": "Plumbing > Drains and traps > Shower channels and drains",
+   "fr": "Plomberie > Évacuations et siphons > Caniveaux et bondes de douche",
+   "de": "Sanitärinstallation > Abflüsse und Siphons > Duschrinnen und Duschabläufe",
+   "es": "Fontanería > Desagües y sifones > Canaletas y sumideros de ducha"
+  },
+  "Idraulica > Scarichi e sifoni > Curve e accessori WC": {
+   "en": "Plumbing > Drains and traps > WC bends and accessories",
+   "fr": "Plomberie > Évacuations et siphons > Pipes et accessoires WC",
+   "de": "Sanitärinstallation > Abflüsse und Siphons > WC-Bögen und Zubehör",
+   "es": "Fontanería > Desagües y sifones > Codos y accesorios WC"
+  },
+  "Idraulica > Scarichi e sifoni > Sifoni e pilette": {
+   "en": "Plumbing > Drains and traps > Traps and wastes",
+   "fr": "Plomberie > Évacuations et siphons > Siphons et bondes",
+   "de": "Sanitärinstallation > Abflüsse und Siphons > Siphons und Ablaufventile",
+   "es": "Fontanería > Desagües y sifones > Sifones y válvulas"
+  },
+  "Idraulica > Scarichi e sifoni > Tubi e raccordi di scarico": {
+   "en": "Plumbing > Drains and traps > Drain pipes and fittings",
+   "fr": "Plomberie > Évacuations et siphons > Tubes et raccords d'évacuation",
+   "de": "Sanitärinstallation > Abflüsse und Siphons > Abflussrohre und Fittings",
+   "es": "Fontanería > Desagües y sifones > Tubos y racores de desagüe"
+  },
+  "Idraulica > Tubi": {
+   "en": "Plumbing > Pipes",
+   "fr": "Plomberie > Tubes",
+   "de": "Sanitärinstallation > Rohre",
+   "es": "Fontanería > Tubos"
+  },
+  "Idraulica > Tubi > Tubo multistrato": {
+   "en": "Plumbing > Pipes > Multilayer pipe",
+   "fr": "Plomberie > Tubes > Tube multicouche",
+   "de": "Sanitärinstallation > Rohre > Mehrschichtverbundrohr",
+   "es": "Fontanería > Tubos > Tubo multicapa"
+  },
+  "Idraulica > Tubi > Tubo polietilene e acciaio": {
+   "en": "Plumbing > Pipes > Polyethylene and steel pipe",
+   "fr": "Plomberie > Tubes > Tube polyéthylène et acier",
+   "de": "Sanitärinstallation > Rohre > PE- und Stahlrohr",
+   "es": "Fontanería > Tubos > Tubo de polietileno y acero"
+  },
+  "Idraulica > Tubi > Tubo rame e isolante": {
+   "en": "Plumbing > Pipes > Copper pipe and insulation",
+   "fr": "Plomberie > Tubes > Tube cuivre et isolant",
+   "de": "Sanitärinstallation > Rohre > Kupferrohr und Isolierung",
+   "es": "Fontanería > Tubos > Tubo de cobre y aislante"
+  },
+  "Pavimenti": {
+   "en": "Floor tiles",
+   "fr": "Sols",
+   "de": "Bodenfliesen",
+   "es": "Suelos"
+  },
+  "Pavimenti > Antiscivolo da esterno": {
+   "en": "Floor tiles > Outdoor non-slip",
+   "fr": "Sols > Antidérapant pour l'extérieur",
+   "de": "Bodenfliesen > Rutschfeste Außenfliesen",
+   "es": "Suelos > Antideslizante para exteriores"
+  },
+  "Pavimenti > Antiscivolo da esterno > 20x40cm": {
+   "en": "Floor tiles > Outdoor non-slip > 20x40cm",
+   "fr": "Sols > Antidérapant pour l'extérieur > 20x40cm",
+   "de": "Bodenfliesen > Rutschfeste Außenfliesen > 20x40cm",
+   "es": "Suelos > Antideslizante para exteriores > 20x40cm"
+  },
+  "Pavimenti > Antiscivolo da esterno > 30x60cm": {
+   "en": "Floor tiles > Outdoor non-slip > 30x60cm",
+   "fr": "Sols > Antidérapant pour l'extérieur > 30x60cm",
+   "de": "Bodenfliesen > Rutschfeste Außenfliesen > 30x60cm",
+   "es": "Suelos > Antideslizante para exteriores > 30x60cm"
+  },
+  "Pavimenti > Antiscivolo da esterno > 60x60cm Spessore 2cm": {
+   "en": "Floor tiles > Outdoor non-slip > 60x60cm 2 cm thick",
+   "fr": "Sols > Antidérapant pour l'extérieur > 60x60cm épaisseur 2 cm",
+   "de": "Bodenfliesen > Rutschfeste Außenfliesen > 60x60cm Dicke 2cm",
+   "es": "Suelos > Antideslizante para exteriores > 60x60cm Grosor 2cm"
+  },
+  "Pavimenti > Battiscopa e profili": {
+   "en": "Floor tiles > Skirting boards and profiles",
+   "fr": "Sols > Plinthes et profilés",
+   "de": "Bodenfliesen > Sockelleisten und Profile",
+   "es": "Suelos > Rodapiés y perfiles"
+  },
+  "Pavimenti > Gres porcellanato": {
+   "en": "Floor tiles > Porcelain stoneware",
+   "fr": "Sols > Grès cérame",
+   "de": "Bodenfliesen > Feinsteinzeug",
+   "es": "Suelos > Gres porcelánico"
+  },
+  "Pavimenti > Gres porcellanato > Battiscopa": {
+   "en": "Floor tiles > Porcelain stoneware > Skirting boards",
+   "fr": "Sols > Grès cérame > Plinthes",
+   "de": "Bodenfliesen > Feinsteinzeug > Sockelleisten",
+   "es": "Suelos > Gres porcelánico > Rodapiés"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Cemento": {
+   "en": "Floor tiles > Porcelain stoneware > Cement effect",
+   "fr": "Sols > Grès cérame > Effet ciment",
+   "de": "Bodenfliesen > Feinsteinzeug > Betonoptik",
+   "es": "Suelos > Gres porcelánico > Efecto cemento"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Cemento > 60x120cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Cement effect > 60x120cm rectified",
+   "fr": "Sols > Grès cérame > Effet ciment > 60x120cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Betonoptik > 60x120cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto cemento > 60x120cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Cemento > 60x60cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Cement effect > 60x60cm rectified",
+   "fr": "Sols > Grès cérame > Effet ciment > 60x60cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Betonoptik > 60x60cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto cemento > 60x60cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Cemento > 71,5x71,5cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Cement effect > 71,5x71,5cm rectified",
+   "fr": "Sols > Grès cérame > Effet ciment > 71,5x71,5cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Betonoptik > 71,5x71,5cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto cemento > 71,5x71,5cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Cemento > 80x80cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Cement effect > 80x80cm rectified",
+   "fr": "Sols > Grès cérame > Effet ciment > 80x80cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Betonoptik > 80x80cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto cemento > 80x80cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Cotto": {
+   "en": "Floor tiles > Porcelain stoneware > Terracotta effect",
+   "fr": "Sols > Grès cérame > Effet terre cuite",
+   "de": "Bodenfliesen > Feinsteinzeug > Cotto-Optik",
+   "es": "Suelos > Gres porcelánico > Efecto barro cocido"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Legno": {
+   "en": "Floor tiles > Porcelain stoneware > Wood effect",
+   "fr": "Sols > Grès cérame > Effet bois",
+   "de": "Bodenfliesen > Feinsteinzeug > Holzoptik",
+   "es": "Suelos > Gres porcelánico > Efecto madera"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Legno > 15x60cm": {
+   "en": "Floor tiles > Porcelain stoneware > Wood effect > 15x60cm",
+   "fr": "Sols > Grès cérame > Effet bois > 15x60cm",
+   "de": "Bodenfliesen > Feinsteinzeug > Holzoptik > 15x60cm",
+   "es": "Suelos > Gres porcelánico > Efecto madera > 15x60cm"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Legno > 15x90cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Wood effect > 15x90cm rectified",
+   "fr": "Sols > Grès cérame > Effet bois > 15x90cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Holzoptik > 15x90cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto madera > 15x90cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Legno > 18x62cm": {
+   "en": "Floor tiles > Porcelain stoneware > Wood effect > 18x62cm",
+   "fr": "Sols > Grès cérame > Effet bois > 18x62cm",
+   "de": "Bodenfliesen > Feinsteinzeug > Holzoptik > 18x62cm",
+   "es": "Suelos > Gres porcelánico > Efecto madera > 18x62cm"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Legno > 20X120cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Wood effect > 20X120cm rectified",
+   "fr": "Sols > Grès cérame > Effet bois > 20X120cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Holzoptik > 20X120cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto madera > 20X120cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Legno > 20x90cm": {
+   "en": "Floor tiles > Porcelain stoneware > Wood effect > 20x90cm",
+   "fr": "Sols > Grès cérame > Effet bois > 20x90cm",
+   "de": "Bodenfliesen > Feinsteinzeug > Holzoptik > 20x90cm",
+   "es": "Suelos > Gres porcelánico > Efecto madera > 20x90cm"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Legno > 30x120cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Wood effect > 30x120cm rectified",
+   "fr": "Sols > Grès cérame > Effet bois > 30x120cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Holzoptik > 30x120cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto madera > 30x120cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Marmo": {
+   "en": "Floor tiles > Porcelain stoneware > Marble effect",
+   "fr": "Sols > Grès cérame > Effet marbre",
+   "de": "Bodenfliesen > Feinsteinzeug > Marmoroptik",
+   "es": "Suelos > Gres porcelánico > Efecto mármol"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Marmo > 120x120cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Marble effect > 120x120cm rectified",
+   "fr": "Sols > Grès cérame > Effet marbre > 120x120cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Marmoroptik > 120x120cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto mármol > 120x120cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Marmo > 60x120cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Marble effect > 60x120cm rectified",
+   "fr": "Sols > Grès cérame > Effet marbre > 60x120cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Marmoroptik > 60x120cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto mármol > 60x120cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Marmo > 71x71cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Marble effect > 71x71cm rectified",
+   "fr": "Sols > Grès cérame > Effet marbre > 71x71cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Marmoroptik > 71x71cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto mármol > 71x71cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Marmo > 80x80cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Marble effect > 80x80cm rectified",
+   "fr": "Sols > Grès cérame > Effet marbre > 80x80cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Marmoroptik > 80x80cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto mármol > 80x80cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Pietra": {
+   "en": "Floor tiles > Porcelain stoneware > Stone effect",
+   "fr": "Sols > Grès cérame > Effet pierre",
+   "de": "Bodenfliesen > Feinsteinzeug > Steinoptik",
+   "es": "Suelos > Gres porcelánico > Efecto piedra"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Pietra > 120x120cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Stone effect > 120x120cm rectified",
+   "fr": "Sols > Grès cérame > Effet pierre > 120x120cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Steinoptik > 120x120cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto piedra > 120x120cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Pietra > 45x90cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Stone effect > 45x90cm rectified",
+   "fr": "Sols > Grès cérame > Effet pierre > 45x90cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Steinoptik > 45x90cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto piedra > 45x90cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Pietra > 60x120cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Stone effect > 60x120cm rectified",
+   "fr": "Sols > Grès cérame > Effet pierre > 60x120cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Steinoptik > 60x120cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto piedra > 60x120cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Resina": {
+   "en": "Floor tiles > Porcelain stoneware > Resin effect",
+   "fr": "Sols > Grès cérame > Effet résine",
+   "de": "Bodenfliesen > Feinsteinzeug > Harzoptik",
+   "es": "Suelos > Gres porcelánico > Efecto resina"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Resina > 60x120cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Resin effect > 60x120cm rectified",
+   "fr": "Sols > Grès cérame > Effet résine > 60x120cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Harzoptik > 60x120cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto resina > 60x120cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Resina > 71x71cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Resin effect > 71x71cm rectified",
+   "fr": "Sols > Grès cérame > Effet résine > 71x71cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Harzoptik > 71x71cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto resina > 71x71cm rectificado"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Travertino": {
+   "en": "Floor tiles > Porcelain stoneware > Travertine effect",
+   "fr": "Sols > Grès cérame > Effet travertin",
+   "de": "Bodenfliesen > Feinsteinzeug > Travertinoptik",
+   "es": "Suelos > Gres porcelánico > Efecto travertino"
+  },
+  "Pavimenti > Gres porcellanato > Effetto Travertino > 60x120cm rettificato": {
+   "en": "Floor tiles > Porcelain stoneware > Travertine effect > 60x120cm rectified",
+   "fr": "Sols > Grès cérame > Effet travertin > 60x120cm rectifié",
+   "de": "Bodenfliesen > Feinsteinzeug > Travertinoptik > 60x120cm rektifiziert",
+   "es": "Suelos > Gres porcelánico > Efecto travertino > 60x120cm rectificado"
+  },
+  "Pavimenti > Gres spessore 2cm": {
+   "en": "Floor tiles > 2 cm thick porcelain",
+   "fr": "Sols > Grès de 2 cm d'épaisseur",
+   "de": "Bodenfliesen > Feinsteinzeug 2 cm",
+   "es": "Suelos > Gres de 2 cm de espesor"
+  },
+  "Pavimenti > LVT": {
+   "en": "Floor tiles > LVT",
+   "fr": "Sols > LVT",
+   "de": "Bodenfliesen > LVT",
+   "es": "Suelos > LVT"
+  },
+  "Pavimenti > Laminato": {
+   "en": "Floor tiles > Laminate",
+   "fr": "Sols > Stratifié",
+   "de": "Bodenfliesen > Laminat",
+   "es": "Suelos > Laminado"
+  },
+  "Pavimenti > Parquet": {
+   "en": "Floor tiles > Parquet",
+   "fr": "Sols > Parquet",
+   "de": "Bodenfliesen > Parkett",
+   "es": "Suelos > Parquet"
+  },
+  "Pavimenti > SPC": {
+   "en": "Floor tiles > SPC",
+   "fr": "Sols > SPC",
+   "de": "Bodenfliesen > SPC",
+   "es": "Suelos > SPC"
+  },
+  "Pavimenti > SPC > Effetto Legno": {
+   "en": "Floor tiles > SPC > Wood effect",
+   "fr": "Sols > SPC > Effet bois",
+   "de": "Bodenfliesen > SPC > Holzoptik",
+   "es": "Suelos > SPC > Efecto madera"
+  },
+  "Pavimenti > SPC > Effetto Legno > 20x120cm": {
+   "en": "Floor tiles > SPC > Wood effect > 20x120cm",
+   "fr": "Sols > SPC > Effet bois > 20x120cm",
+   "de": "Bodenfliesen > SPC > Holzoptik > 20x120cm",
+   "es": "Suelos > SPC > Efecto madera > 20x120cm"
+  },
+  "Pavimenti > SPC > Effetto pietra": {
+   "en": "Floor tiles > SPC > Stone effect",
+   "fr": "Sols > SPC > Effet pierre",
+   "de": "Bodenfliesen > SPC > Steinoptik",
+   "es": "Suelos > SPC > Efecto piedra"
+  },
+  "Pavimenti > Tarkett > Accessori > Accessori per ambienti umidi": {
+   "en": "Floor tiles > Tarkett > Accessories > Wet room accessories",
+   "fr": "Sols > Tarkett > Accessoires > Accessoires pièces humides",
+   "de": "Bodenfliesen > Tarkett > Zubehör > Nassraumzubehör",
+   "es": "Suelos > Tarkett > Accesorios > Accesorios para zonas húmedas"
+  },
+  "Pavimenti > Tarkett > Accessori > Accessori sportivi": {
+   "en": "Floor tiles > Tarkett > Accessories > Sports accessories",
+   "fr": "Sols > Tarkett > Accessoires > Accessoires sportifs",
+   "de": "Bodenfliesen > Tarkett > Zubehör > Sportzubehör",
+   "es": "Suelos > Tarkett > Accesorios > Accesorios deportivos"
+  },
+  "Pavimenti > Tarkett > Accessori > Battiscopa": {
+   "en": "Floor tiles > Tarkett > Accessories > Skirting",
+   "fr": "Sols > Tarkett > Accessoires > Plinthes",
+   "de": "Bodenfliesen > Tarkett > Zubehör > Sockelleisten",
+   "es": "Suelos > Tarkett > Accesorios > Rodapiés"
+  },
+  "Pavimenti > Tarkett > Accessori > Cordoli di saldatura": {
+   "en": "Floor tiles > Tarkett > Accessories > Welding rods",
+   "fr": "Sols > Tarkett > Accessoires > Cordons de soudure",
+   "de": "Bodenfliesen > Tarkett > Zubehör > Schweißschnüre",
+   "es": "Suelos > Tarkett > Accesorios > Cordones de soldadura"
+  },
+  "Pavimenti > Tarkett > Accessori > Prodotti per installazione e manutenzione": {
+   "en": "Floor tiles > Tarkett > Accessories > Installation and maintenance products",
+   "fr": "Sols > Tarkett > Accessoires > Produits de pose et d'entretien",
+   "de": "Bodenfliesen > Tarkett > Zubehör > Verlege- und Pflegeprodukte",
+   "es": "Suelos > Tarkett > Accesorios > Productos de instalación y mantenimiento"
+  },
+  "Pavimenti > Tarkett > Accessori > Profili": {
+   "en": "Floor tiles > Tarkett > Accessories > Profiles",
+   "fr": "Sols > Tarkett > Accessoires > Profilés",
+   "de": "Bodenfliesen > Tarkett > Zubehör > Profile",
+   "es": "Suelos > Tarkett > Accesorios > Perfiles"
+  },
+  "Pavimenti > Tarkett > Accessori > Tappetini tecnici": {
+   "en": "Floor tiles > Tarkett > Accessories > Underlays",
+   "fr": "Sols > Tarkett > Accessoires > Sous-couches techniques",
+   "de": "Bodenfliesen > Tarkett > Zubehör > Technische Unterlagen",
+   "es": "Suelos > Tarkett > Accesorios > Bases técnicas"
+  },
+  "Pavimenti > Tarkett > Pavimenti Modulari > LVT autoposanti": {
+   "en": "Floor tiles > Tarkett > Modular flooring > Loose-lay LVT",
+   "fr": "Sols > Tarkett > Sols modulaires > LVT plombantes",
+   "de": "Bodenfliesen > Tarkett > Modulare Bodenbeläge > Lose verlegbare LVT",
+   "es": "Suelos > Tarkett > Suelos modulares > LVT autoportantes"
+  },
+  "Pavimenti > Tarkett > Pavimenti Modulari > LVT da incollo": {
+   "en": "Floor tiles > Tarkett > Modular flooring > Glue-down LVT",
+   "fr": "Sols > Tarkett > Sols modulaires > LVT à coller",
+   "de": "Bodenfliesen > Tarkett > Modulare Bodenbeläge > LVT zum Kleben",
+   "es": "Suelos > Tarkett > Suelos modulares > LVT para encolar"
+  },
+  "Pavimenti > Tarkett > Pavimenti Modulari > LVT interlocking": {
+   "en": "Floor tiles > Tarkett > Modular flooring > Interlocking LVT",
+   "fr": "Sols > Tarkett > Sols modulaires > LVT interlocking",
+   "de": "Bodenfliesen > Tarkett > Modulare Bodenbeläge > Interlocking-LVT",
+   "es": "Suelos > Tarkett > Suelos modulares > LVT interlocking"
+  },
+  "Pavimenti > Tarkett > Pavimenti Modulari > Laminato": {
+   "en": "Floor tiles > Tarkett > Modular flooring > Laminate",
+   "fr": "Sols > Tarkett > Sols modulaires > Stratifié",
+   "de": "Bodenfliesen > Tarkett > Modulare Bodenbeläge > Laminat",
+   "es": "Suelos > Tarkett > Suelos modulares > Laminado"
+  },
+  "Pavimenti > Tarkett > Pavimenti Modulari > Parquet": {
+   "en": "Floor tiles > Tarkett > Modular flooring > Parquet",
+   "fr": "Sols > Tarkett > Sols modulaires > Parquet",
+   "de": "Bodenfliesen > Tarkett > Modulare Bodenbeläge > Parkett",
+   "es": "Suelos > Tarkett > Suelos modulares > Parquet"
+  },
+  "Pavimenti > Tarkett > Pavimenti Modulari > SPC": {
+   "en": "Floor tiles > Tarkett > Modular flooring > SPC",
+   "fr": "Sols > Tarkett > Sols modulaires > SPC",
+   "de": "Bodenfliesen > Tarkett > Modulare Bodenbeläge > SPC",
+   "es": "Suelos > Tarkett > Suelos modulares > SPC"
+  },
+  "Pavimenti > Tarkett > Pavimenti Resilienti > Eterogenei": {
+   "en": "Floor tiles > Tarkett > Resilient flooring > Heterogeneous vinyl",
+   "fr": "Sols > Tarkett > Sols souples > Vinyles hétérogènes",
+   "de": "Bodenfliesen > Tarkett > Elastische Bodenbeläge > Heterogene Vinylbeläge",
+   "es": "Suelos > Tarkett > Suelos resilientes > Vinílicos heterogéneos"
+  },
+  "Pavimenti > Tarkett > Pavimenti Resilienti > Linoleum": {
+   "en": "Floor tiles > Tarkett > Resilient flooring > Linoleum",
+   "fr": "Sols > Tarkett > Sols souples > Linoléum",
+   "de": "Bodenfliesen > Tarkett > Elastische Bodenbeläge > Linoleum",
+   "es": "Suelos > Tarkett > Suelos resilientes > Linóleo"
+  },
+  "Pavimenti > Tarkett > Pavimenti Resilienti > Omogenei": {
+   "en": "Floor tiles > Tarkett > Resilient flooring > Homogeneous vinyl",
+   "fr": "Sols > Tarkett > Sols souples > Vinyles homogènes",
+   "de": "Bodenfliesen > Tarkett > Elastische Bodenbeläge > Homogene Vinylbeläge",
+   "es": "Suelos > Tarkett > Suelos resilientes > Vinílicos homogéneos"
+  },
+  "Pavimenti > Tarkett > Pavimenti Resilienti > Vinilici in rotolo": {
+   "en": "Floor tiles > Tarkett > Resilient flooring > Sheet vinyl",
+   "fr": "Sols > Tarkett > Sols souples > Vinyles en rouleau",
+   "de": "Bodenfliesen > Tarkett > Elastische Bodenbeläge > Vinyl-Rollenware",
+   "es": "Suelos > Tarkett > Suelos resilientes > Vinílicos en rollo"
+  },
+  "Pavimenti > Tarkett > Pavimenti Tessili > Moquette a quadrotte": {
+   "en": "Floor tiles > Tarkett > Textile flooring > Carpet tiles",
+   "fr": "Sols > Tarkett > Sols textiles > Dalles de moquette",
+   "de": "Bodenfliesen > Tarkett > Textile Bodenbeläge > Teppichfliesen",
+   "es": "Suelos > Tarkett > Suelos textiles > Losetas de moqueta"
+  },
+  "Pavimenti > Tarkett > Pavimenti Tessili > Moquette a teli": {
+   "en": "Floor tiles > Tarkett > Textile flooring > Broadloom carpet",
+   "fr": "Sols > Tarkett > Sols textiles > Moquette en lés",
+   "de": "Bodenfliesen > Tarkett > Textile Bodenbeläge > Teppichboden (Bahnenware)",
+   "es": "Suelos > Tarkett > Suelos textiles > Moqueta en rollo"
+  },
+  "Pavimenti > Tarkett > Soluzioni Specifiche > Aquasens - Sistema per ambienti umidi": {
+   "en": "Floor tiles > Tarkett > Specialist solutions > Aquasens - Wet room system",
+   "fr": "Sols > Tarkett > Solutions spécifiques > Aquasens - Système pour pièces humides",
+   "de": "Bodenfliesen > Tarkett > Speziallösungen > Aquasens - System für Nassräume",
+   "es": "Suelos > Tarkett > Soluciones específicas > Aquasens - Sistema para zonas húmedas"
+  },
+  "Pavimenti > Tarkett > Soluzioni Specifiche > Controllo elettrostatico": {
+   "en": "Floor tiles > Tarkett > Specialist solutions > Static control",
+   "fr": "Sols > Tarkett > Solutions spécifiques > Contrôle électrostatique",
+   "de": "Bodenfliesen > Tarkett > Speziallösungen > Elektrostatische Ableitung",
+   "es": "Suelos > Tarkett > Soluciones específicas > Control electrostático"
+  },
+  "Pavimenti > Tarkett > Soluzioni Specifiche > Pavimenti acustici": {
+   "en": "Floor tiles > Tarkett > Specialist solutions > Acoustic flooring",
+   "fr": "Sols > Tarkett > Solutions spécifiques > Sols acoustiques",
+   "de": "Bodenfliesen > Tarkett > Speziallösungen > Akustikbeläge",
+   "es": "Suelos > Tarkett > Soluciones específicas > Suelos acústicos"
+  },
+  "Pavimenti > Tarkett > Soluzioni Specifiche > Pavimenti di sicurezza": {
+   "en": "Floor tiles > Tarkett > Specialist solutions > Safety flooring",
+   "fr": "Sols > Tarkett > Solutions spécifiques > Sols de sécurité",
+   "de": "Bodenfliesen > Tarkett > Speziallösungen > Sicherheitsbeläge",
+   "es": "Suelos > Tarkett > Soluciones específicas > Suelos de seguridad"
+  },
+  "Pavimenti > Tarkett > Soluzioni Specifiche > Pavimenti sportivi": {
+   "en": "Floor tiles > Tarkett > Specialist solutions > Sports flooring",
+   "fr": "Sols > Tarkett > Solutions spécifiques > Sols sportifs",
+   "de": "Bodenfliesen > Tarkett > Speziallösungen > Sportböden",
+   "es": "Suelos > Tarkett > Soluciones específicas > Suelos deportivos"
+  },
+  "Pavimenti > Tarkett > Soluzioni Specifiche > Rivestimenti murali": {
+   "en": "Floor tiles > Tarkett > Specialist solutions > Wall coverings",
+   "fr": "Sols > Tarkett > Solutions spécifiques > Revêtements muraux",
+   "de": "Bodenfliesen > Tarkett > Speziallösungen > Wandbeläge",
+   "es": "Suelos > Tarkett > Soluciones específicas > Revestimientos murales"
+  },
+  "Posa e manutenzione": {
+   "en": "Installation & care",
+   "fr": "Pose et entretien",
+   "de": "Verlegung und Pflege",
+   "es": "Colocación y mantenimiento"
+  },
+  "Posa e manutenzione > Collanti": {
+   "en": "Installation & care > Adhesives",
+   "fr": "Pose et entretien > Colles",
+   "de": "Verlegung und Pflege > Fliesenkleber",
+   "es": "Colocación y mantenimiento > Adhesivos"
+  },
+  "Posa e manutenzione > Edilizia": {
+   "en": "Installation & care > Building materials",
+   "fr": "Pose et entretien > Matériaux de construction",
+   "de": "Verlegung und Pflege > Baustoffe",
+   "es": "Colocación y mantenimiento > Materiales de construcción"
+  },
+  "Posa e manutenzione > Edilizia > Altri prodotti per l'edilizia": {
+   "en": "Installation & care > Building materials > Other building products",
+   "fr": "Pose et entretien > Matériaux de construction > Autres produits pour le bâtiment",
+   "de": "Verlegung und Pflege > Baustoffe > Weitere Bauprodukte",
+   "es": "Colocación y mantenimiento > Materiales de construcción > Otros productos para la construcción"
+  },
+  "Posa e manutenzione > Edilizia > Ancoranti e fissaggi chimici": {
+   "en": "Installation & care > Building materials > Chemical anchors and fixings",
+   "fr": "Pose et entretien > Matériaux de construction > Chevilles et fixations chimiques",
+   "de": "Verlegung und Pflege > Baustoffe > Chemische Dübel und Befestigungen",
+   "es": "Colocación y mantenimiento > Materiales de construcción > Anclajes y fijaciones químicas"
+  },
+  "Posa e manutenzione > Edilizia > Intonaci e rasanti": {
+   "en": "Installation & care > Building materials > Plasters and skim coats",
+   "fr": "Pose et entretien > Matériaux de construction > Enduits et lissages",
+   "de": "Verlegung und Pflege > Baustoffe > Putze und Spachtelmassen",
+   "es": "Colocación y mantenimiento > Materiales de construcción > Revocos y enlucidos"
+  },
+  "Posa e manutenzione > Edilizia > Isolamento acustico": {
+   "en": "Installation & care > Building materials > Acoustic insulation",
+   "fr": "Pose et entretien > Matériaux de construction > Isolation acoustique",
+   "de": "Verlegung und Pflege > Baustoffe > Schalldämmung",
+   "es": "Colocación y mantenimiento > Materiales de construcción > Aislamiento acústico"
+  },
+  "Posa e manutenzione > Edilizia > Isolamento termico a cappotto": {
+   "en": "Installation & care > Building materials > External thermal insulation (ETICS)",
+   "fr": "Pose et entretien > Matériaux de construction > Isolation thermique par l'extérieur",
+   "de": "Verlegung und Pflege > Baustoffe > Wärmedämmverbundsysteme",
+   "es": "Colocación y mantenimiento > Materiales de construcción > Aislamiento térmico exterior (SATE)"
+  },
+  "Posa e manutenzione > Edilizia > Malte e ripristino calcestruzzo": {
+   "en": "Installation & care > Building materials > Mortars and concrete repair",
+   "fr": "Pose et entretien > Matériaux de construction > Mortiers et réparation du béton",
+   "de": "Verlegung und Pflege > Baustoffe > Mörtel und Betoninstandsetzung",
+   "es": "Colocación y mantenimiento > Materiales de construcción > Morteros y reparación del hormigón"
+  },
+  "Posa e manutenzione > Edilizia > Pavimentazioni in resina e cementizie": {
+   "en": "Installation & care > Building materials > Resin and cementitious flooring",
+   "fr": "Pose et entretien > Matériaux de construction > Sols en résine et cimentaires",
+   "de": "Verlegung und Pflege > Baustoffe > Harz- und Zementböden",
+   "es": "Colocación y mantenimiento > Materiales de construcción > Pavimentos de resina y cementosos"
+  },
+  "Posa e manutenzione > Edilizia > Pitture e rivestimenti murali": {
+   "en": "Installation & care > Building materials > Paints and wall coatings",
+   "fr": "Pose et entretien > Matériaux de construction > Peintures et revêtements muraux",
+   "de": "Verlegung und Pflege > Baustoffe > Farben und Wandbeschichtungen",
+   "es": "Colocación y mantenimiento > Materiales de construcción > Pinturas y revestimientos murales"
+  },
+  "Posa e manutenzione > Edilizia > Rinforzo strutturale": {
+   "en": "Installation & care > Building materials > Structural strengthening",
+   "fr": "Pose et entretien > Matériaux de construction > Renforcement structurel",
+   "de": "Verlegung und Pflege > Baustoffe > Statische Verstärkung",
+   "es": "Colocación y mantenimiento > Materiales de construcción > Refuerzo estructural"
+  },
+  "Posa e manutenzione > Fughe": {
+   "en": "Installation & care > Grout",
+   "fr": "Pose et entretien > Joints",
+   "de": "Verlegung und Pflege > Fugenmörtel",
+   "es": "Colocación y mantenimiento > Juntas"
+  },
+  "Posa e manutenzione > Impermeabilizzanti": {
+   "en": "Installation & care > Waterproofing",
+   "fr": "Pose et entretien > Étanchéité",
+   "de": "Verlegung und Pflege > Abdichtungen",
+   "es": "Colocación y mantenimiento > Impermeabilizantes"
+  },
+  "Posa e manutenzione > Massetti e autolivellanti": {
+   "en": "Installation & care > Screeds and self-levelling compounds",
+   "fr": "Pose et entretien > Chapes et ragréages autolissants",
+   "de": "Verlegung und Pflege > Estriche und Ausgleichsmassen",
+   "es": "Colocación y mantenimiento > Recrecidos y autonivelantes"
+  },
+  "Posa e manutenzione > Primer e preparazione supporti": {
+   "en": "Installation & care > Primers and substrate preparation",
+   "fr": "Pose et entretien > Primaires et préparation des supports",
+   "de": "Verlegung und Pflege > Grundierungen und Untergrundvorbereitung",
+   "es": "Colocación y mantenimiento > Imprimaciones y preparación de soportes"
+  },
+  "Posa e manutenzione > Pulizia e protezione": {
+   "en": "Installation & care > Cleaning and protection",
+   "fr": "Pose et entretien > Nettoyage et protection",
+   "de": "Verlegung und Pflege > Reinigung und Schutz",
+   "es": "Colocación y mantenimiento > Limpieza y protección"
+  },
+  "Posa e manutenzione > Sigillanti": {
+   "en": "Installation & care > Sealants",
+   "fr": "Pose et entretien > Mastics d'étanchéité",
+   "de": "Verlegung und Pflege > Dichtstoffe",
+   "es": "Colocación y mantenimiento > Selladores"
+  },
+  "Posa e manutenzione > Utensili": {
+   "en": "Installation & care > Tools",
+   "fr": "Pose et entretien > Outils",
+   "de": "Verlegung und Pflege > Werkzeuge",
+   "es": "Colocación y mantenimiento > Herramientas"
+  },
+  "Posa e manutenzione > Utensili > Attrezzature per grandi formati": {
+   "en": "Installation & care > Tools > Large format tile tools",
+   "fr": "Pose et entretien > Outils > Outils pour grands formats",
+   "de": "Verlegung und Pflege > Werkzeuge > Werkzeuge für Großformatfliesen",
+   "es": "Colocación y mantenimiento > Herramientas > Herramientas para gran formato"
+  },
+  "Posa e manutenzione > Utensili > Attrezzi per facciate": {
+   "en": "Installation & care > Tools > Façade tools",
+   "fr": "Pose et entretien > Outils > Outils pour façades",
+   "de": "Verlegung und Pflege > Werkzeuge > Fassadenwerkzeuge",
+   "es": "Colocación y mantenimiento > Herramientas > Herramientas para fachadas"
+  },
+  "Posa e manutenzione > Utensili > Attrezzi per posa a colla": {
+   "en": "Installation & care > Tools > Adhesive tools and trowels",
+   "fr": "Pose et entretien > Outils > Outils pour colle et truelles",
+   "de": "Verlegung und Pflege > Werkzeuge > Kleberwerkzeuge und Kellen",
+   "es": "Colocación y mantenimiento > Herramientas > Herramientas para adhesivo y paletas"
+  },
+  "Posa e manutenzione > Utensili > Attrezzi per stuccatura fughe": {
+   "en": "Installation & care > Tools > Grouting tools",
+   "fr": "Pose et entretien > Outils > Outils de jointoiement",
+   "de": "Verlegung und Pflege > Werkzeuge > Verfugwerkzeuge",
+   "es": "Colocación y mantenimiento > Herramientas > Herramientas para rejuntado"
+  },
+  "Posa e manutenzione > Utensili > Battipiastrelle e staggie vibranti": {
+   "en": "Installation & care > Tools > Tile vibrators and vibrating screeds",
+   "fr": "Pose et entretien > Outils > Vibreurs de carrelage et règles vibrantes",
+   "de": "Verlegung und Pflege > Werkzeuge > Fliesenrüttler und Vibrationsbohlen",
+   "es": "Colocación y mantenimiento > Herramientas > Vibradores de baldosas y reglas vibrantes"
+  },
+  "Posa e manutenzione > Utensili > Dischi diamantati": {
+   "en": "Installation & care > Tools > Diamond blades",
+   "fr": "Pose et entretien > Outils > Disques diamantés",
+   "de": "Verlegung und Pflege > Werkzeuge > Diamanttrennscheiben",
+   "es": "Colocación y mantenimiento > Herramientas > Discos de diamante"
+  },
+  "Posa e manutenzione > Utensili > Distanziatori e sistemi livellanti": {
+   "en": "Installation & care > Tools > Spacers and levelling systems",
+   "fr": "Pose et entretien > Outils > Croisillons et systèmes de nivellement",
+   "de": "Verlegung und Pflege > Werkzeuge > Fugenkreuze und Nivelliersysteme",
+   "es": "Colocación y mantenimiento > Herramientas > Separadores y sistemas de nivelación"
+  },
+  "Posa e manutenzione > Utensili > Foratura piastrelle": {
+   "en": "Installation & care > Tools > Tile drilling",
+   "fr": "Pose et entretien > Outils > Perçage du carrelage",
+   "de": "Verlegung und Pflege > Werkzeuge > Fliesenbohren",
+   "es": "Colocación y mantenimiento > Herramientas > Perforación de baldosas"
+  },
+  "Posa e manutenzione > Utensili > Ginocchiere e attrezzi vari": {
+   "en": "Installation & care > Tools > Knee pads and other tools",
+   "fr": "Pose et entretien > Outils > Genouillères et autres outils",
+   "de": "Verlegung und Pflege > Werkzeuge > Knieschoner und weitere Werkzeuge",
+   "es": "Colocación y mantenimiento > Herramientas > Rodilleras y otras herramientas"
+  },
+  "Posa e manutenzione > Utensili > Macchine per lavorazioni speciali": {
+   "en": "Installation & care > Tools > Machines for special jobs",
+   "fr": "Pose et entretien > Outils > Machines pour travaux spéciaux",
+   "de": "Verlegung und Pflege > Werkzeuge > Maschinen für Sonderbearbeitungen",
+   "es": "Colocación y mantenimiento > Herramientas > Máquinas para trabajos especiales"
+  },
+  "Posa e manutenzione > Utensili > Miscelatori e minibetoniere": {
+   "en": "Installation & care > Tools > Mixers and mini concrete mixers",
+   "fr": "Pose et entretien > Outils > Malaxeurs et mini-bétonnières",
+   "de": "Verlegung und Pflege > Werkzeuge > Rührwerke und Mini-Betonmischer",
+   "es": "Colocación y mantenimiento > Herramientas > Mezcladoras y minihormigoneras"
+  },
+  "Posa e manutenzione > Utensili > Monospazzole e accessori": {
+   "en": "Installation & care > Tools > Floor machines and accessories",
+   "fr": "Pose et entretien > Outils > Monobrosses et accessoires",
+   "de": "Verlegung und Pflege > Werkzeuge > Einscheibenmaschinen und Zubehör",
+   "es": "Colocación y mantenimiento > Herramientas > Rotativas y accesorios"
+  },
+  "Posa e manutenzione > Utensili > Ricambi": {
+   "en": "Installation & care > Tools > Spare parts",
+   "fr": "Pose et entretien > Outils > Pièces détachées",
+   "de": "Verlegung und Pflege > Werkzeuge > Ersatzteile",
+   "es": "Colocación y mantenimiento > Herramientas > Recambios"
+  },
+  "Posa e manutenzione > Utensili > Segatrici elettriche": {
+   "en": "Installation & care > Tools > Electric tile saws",
+   "fr": "Pose et entretien > Outils > Scies électriques",
+   "de": "Verlegung und Pflege > Werkzeuge > Elektrische Fliesensägen",
+   "es": "Colocación y mantenimiento > Herramientas > Cortadoras eléctricas"
+  },
+  "Posa e manutenzione > Utensili > Tagliapiastrelle manuali": {
+   "en": "Installation & care > Tools > Manual tile cutters",
+   "fr": "Pose et entretien > Outils > Coupe-carreaux manuels",
+   "de": "Verlegung und Pflege > Werkzeuge > Manuelle Fliesenschneider",
+   "es": "Colocación y mantenimiento > Herramientas > Cortadoras manuales"
+  },
+  "Posa e manutenzione > Utensili > Utensili per idraulica": {
+   "en": "Installation & care > Tools > Plumbing tools",
+   "fr": "Pose et entretien > Outils > Outils de plomberie",
+   "de": "Verlegung und Pflege > Werkzeuge > Installationswerkzeug",
+   "es": "Colocación y mantenimiento > Herramientas > Herramientas de fontanería"
+  },
+  "Posa e manutenzione > Utensili > Vaschette, frattazzi e spugne": {
+   "en": "Installation & care > Tools > Wash basins, sponge floats and sponges",
+   "fr": "Pose et entretien > Outils > Bacs de lavage, taloches éponge et éponges",
+   "de": "Verlegung und Pflege > Werkzeuge > Waschwannen, Schwammbretter und Schwämme",
+   "es": "Colocación y mantenimiento > Herramientas > Cubetas de lavado, llanas de esponja y esponjas"
+  },
+  "Riscaldamento e clima": {
+   "en": "Heating and air conditioning",
+   "fr": "Chauffage et climatisation",
+   "de": "Heizung und Klima",
+   "es": "Calefacción y climatización"
+  },
+  "Riscaldamento e clima > Caldaie e scaldabagni": {
+   "en": "Heating and air conditioning > Boilers and water heaters",
+   "fr": "Chauffage et climatisation > Chaudières et chauffe-eau",
+   "de": "Heizung und Klima > Heizkessel und Warmwasserbereiter",
+   "es": "Calefacción y climatización > Calderas y calentadores"
+  },
+  "Riscaldamento e clima > Caldaie e scaldabagni > Accessori e scarico fumi": {
+   "en": "Heating and air conditioning > Boilers and water heaters > Accessories and flue systems",
+   "fr": "Chauffage et climatisation > Chaudières et chauffe-eau > Accessoires et évacuation des fumées",
+   "de": "Heizung und Klima > Heizkessel und Warmwasserbereiter > Zubehör und Abgassysteme",
+   "es": "Calefacción y climatización > Calderas y calentadores > Accesorios y evacuación de humos"
+  },
+  "Riscaldamento e clima > Caldaie e scaldabagni > Caldaie": {
+   "en": "Heating and air conditioning > Boilers and water heaters > Boilers",
+   "fr": "Chauffage et climatisation > Chaudières et chauffe-eau > Chaudières",
+   "de": "Heizung und Klima > Heizkessel und Warmwasserbereiter > Heizkessel",
+   "es": "Calefacción y climatización > Calderas y calentadores > Calderas"
+  },
+  "Riscaldamento e clima > Caldaie e scaldabagni > Scaldabagni a gas": {
+   "en": "Heating and air conditioning > Boilers and water heaters > Gas water heaters",
+   "fr": "Chauffage et climatisation > Chaudières et chauffe-eau > Chauffe-eau au gaz",
+   "de": "Heizung und Klima > Heizkessel und Warmwasserbereiter > Gas-Durchlauferhitzer",
+   "es": "Calefacción y climatización > Calderas y calentadores > Calentadores de gas"
+  },
+  "Riscaldamento e clima > Caldaie e scaldabagni > Scaldabagni elettrici e bollitori": {
+   "en": "Heating and air conditioning > Boilers and water heaters > Electric water heaters and tanks",
+   "fr": "Chauffage et climatisation > Chaudières et chauffe-eau > Chauffe-eau électriques et ballons",
+   "de": "Heizung und Klima > Heizkessel und Warmwasserbereiter > Elektro-Warmwasserbereiter und Speicher",
+   "es": "Calefacción y climatización > Calderas y calentadores > Termos eléctricos y acumuladores"
+  },
+  "Riscaldamento e clima > Climatizzazione": {
+   "en": "Heating and air conditioning > Air conditioning",
+   "fr": "Chauffage et climatisation > Climatisation",
+   "de": "Heizung und Klima > Klimatisierung",
+   "es": "Calefacción y climatización > Climatización"
+  },
+  "Riscaldamento e clima > Climatizzazione > Accessori per il clima": {
+   "en": "Heating and air conditioning > Air conditioning > Air conditioning accessories",
+   "fr": "Chauffage et climatisation > Climatisation > Accessoires de climatisation",
+   "de": "Heizung und Klima > Klimatisierung > Klimazubehör",
+   "es": "Calefacción y climatización > Climatización > Accesorios de climatización"
+  },
+  "Riscaldamento e clima > Climatizzazione > Climatizzatori": {
+   "en": "Heating and air conditioning > Air conditioning > Air conditioners",
+   "fr": "Chauffage et climatisation > Climatisation > Climatiseurs",
+   "de": "Heizung und Klima > Klimatisierung > Klimageräte",
+   "es": "Calefacción y climatización > Climatización > Aires acondicionados"
+  },
+  "Riscaldamento e clima > Climatizzazione > Deumidificatori e barriere d'aria": {
+   "en": "Heating and air conditioning > Air conditioning > Dehumidifiers and air curtains",
+   "fr": "Chauffage et climatisation > Climatisation > Déshumidificateurs et rideaux d'air",
+   "de": "Heizung und Klima > Klimatisierung > Luftentfeuchter und Luftschleier",
+   "es": "Calefacción y climatización > Climatización > Deshumidificadores y cortinas de aire"
+  },
+  "Riscaldamento e clima > Impianto e termoregolazione": {
+   "en": "Heating and air conditioning > System and temperature control",
+   "fr": "Chauffage et climatisation > Installation et régulation",
+   "de": "Heizung und Klima > Anlage und Regelung",
+   "es": "Calefacción y climatización > Instalación y termorregulación"
+  },
+  "Riscaldamento e clima > Impianto e termoregolazione > Termostati e termoregolazione": {
+   "en": "Heating and air conditioning > System and temperature control > Thermostats and temperature control",
+   "fr": "Chauffage et climatisation > Installation et régulation > Thermostats et régulation",
+   "de": "Heizung und Klima > Anlage und Regelung > Thermostate und Regelung",
+   "es": "Calefacción y climatización > Instalación y termorregulación > Termostatos y termorregulación"
+  },
+  "Riscaldamento e clima > Impianto e termoregolazione > Valvole, vasi e componenti": {
+   "en": "Heating and air conditioning > System and temperature control > Valves, vessels and components",
+   "fr": "Chauffage et climatisation > Installation et régulation > Vannes, vases et composants",
+   "de": "Heizung und Klima > Anlage und Regelung > Ventile, Gefäße und Komponenten",
+   "es": "Calefacción y climatización > Instalación y termorregulación > Válvulas, vasos y componentes"
+  },
+  "Riscaldamento e clima > Impianto e termoregolazione > Ventilconvettori e radiatori a gas": {
+   "en": "Heating and air conditioning > System and temperature control > Fan coils and gas heaters",
+   "fr": "Chauffage et climatisation > Installation et régulation > Ventilo-convecteurs et radiateurs gaz",
+   "de": "Heizung und Klima > Anlage und Regelung > Gebläsekonvektoren und Gasheizgeräte",
+   "es": "Calefacción y climatización > Instalación y termorregulación > Fancoils y radiadores de gas"
+  },
+  "Riscaldamento e clima > Pompe di calore e solare": {
+   "en": "Heating and air conditioning > Heat pumps and solar",
+   "fr": "Chauffage et climatisation > Pompes à chaleur et solaire",
+   "de": "Heizung und Klima > Wärmepumpen und Solar",
+   "es": "Calefacción y climatización > Bombas de calor y solar"
+  },
+  "Riscaldamento e clima > Pompe di calore e solare > Pompe di calore": {
+   "en": "Heating and air conditioning > Heat pumps and solar > Heat pumps",
+   "fr": "Chauffage et climatisation > Pompes à chaleur et solaire > Pompes à chaleur",
+   "de": "Heizung und Klima > Wärmepumpen und Solar > Wärmepumpen",
+   "es": "Calefacción y climatización > Bombas de calor y solar > Bombas de calor"
+  },
+  "Riscaldamento e clima > Pompe di calore e solare > Solare termico": {
+   "en": "Heating and air conditioning > Heat pumps and solar > Solar thermal",
+   "fr": "Chauffage et climatisation > Pompes à chaleur et solaire > Solaire thermique",
+   "de": "Heizung und Klima > Wärmepumpen und Solar > Solarthermie",
+   "es": "Calefacción y climatización > Bombas de calor y solar > Solar térmica"
+  },
+  "Riscaldamento e clima > Stufe e camini": {
+   "en": "Heating and air conditioning > Stoves and fireplaces",
+   "fr": "Chauffage et climatisation > Poêles et cheminées",
+   "de": "Heizung und Klima > Öfen und Kamine",
+   "es": "Calefacción y climatización > Estufas y chimeneas"
+  },
+  "Riscaldamento e clima > Stufe e camini > Canne fumarie e tubi stufa": {
+   "en": "Heating and air conditioning > Stoves and fireplaces > Flues and stove pipes",
+   "fr": "Chauffage et climatisation > Poêles et cheminées > Conduits de fumée et tuyaux de poêle",
+   "de": "Heizung und Klima > Öfen und Kamine > Schornsteine und Ofenrohre",
+   "es": "Calefacción y climatización > Estufas y chimeneas > Conductos de humos y tubos de estufa"
+  },
+  "Riscaldamento e clima > Stufe e camini > Stufe e termocamini": {
+   "en": "Heating and air conditioning > Stoves and fireplaces > Stoves and fireplaces",
+   "fr": "Chauffage et climatisation > Poêles et cheminées > Poêles et foyers",
+   "de": "Heizung und Klima > Öfen und Kamine > Öfen und Heizkamine",
+   "es": "Calefacción y climatización > Estufas y chimeneas > Estufas y chimeneas"
+  },
+  "Riscaldamento e clima > Trattamento acque": {
+   "en": "Heating and air conditioning > Water treatment",
+   "fr": "Chauffage et climatisation > Traitement de l'eau",
+   "de": "Heizung und Klima > Wasseraufbereitung",
+   "es": "Calefacción y climatización > Tratamiento de aguas"
+  },
+  "Riscaldamento e clima > Trattamento acque > Addolcitori, filtri e dosatori": {
+   "en": "Heating and air conditioning > Water treatment > Softeners, filters and dosing units",
+   "fr": "Chauffage et climatisation > Traitement de l'eau > Adoucisseurs, filtres et doseurs",
+   "de": "Heizung und Klima > Wasseraufbereitung > Enthärter, Filter und Dosiergeräte",
+   "es": "Calefacción y climatización > Tratamiento de aguas > Descalcificadores, filtros y dosificadores"
+  },
+  "Rivestimenti": {
+   "en": "Wall tiles",
+   "fr": "Revêtements muraux",
+   "de": "Wandfliesen",
+   "es": "Revestimientos"
+  },
+  "Rivestimenti > Decorativo": {
+   "en": "Wall tiles > Decorative",
+   "fr": "Revêtements muraux > Décoratif",
+   "de": "Wandfliesen > Dekorativ",
+   "es": "Revestimientos > Decorativo"
+  },
+  "Rivestimenti > Decorativo > 20x20cm": {
+   "en": "Wall tiles > Decorative > 20x20cm",
+   "fr": "Revêtements muraux > Décoratif > 20x20cm",
+   "de": "Wandfliesen > Dekorativ > 20x20cm",
+   "es": "Revestimientos > Decorativo > 20x20cm"
+  },
+  "Rivestimenti > Decorativo > 60x120cm rettificato": {
+   "en": "Wall tiles > Decorative > 60x120cm rectified",
+   "fr": "Revêtements muraux > Décoratif > 60x120cm rectifié",
+   "de": "Wandfliesen > Dekorativ > 60x120cm rektifiziert",
+   "es": "Revestimientos > Decorativo > 60x120cm rectificado"
+  },
+  "Rivestimenti > Decorativo > Listelli e Decori": {
+   "en": "Wall tiles > Decorative > Borders and decors",
+   "fr": "Revêtements muraux > Décoratif > Listels et décors",
+   "de": "Wandfliesen > Dekorativ > Bordüren und Dekore",
+   "es": "Revestimientos > Decorativo > Listelos y decorados"
+  },
+  "Rivestimenti > Gres porcellanato": {
+   "en": "Wall tiles > Porcelain stoneware",
+   "fr": "Revêtements muraux > Grès cérame",
+   "de": "Wandfliesen > Feinsteinzeug",
+   "es": "Revestimientos > Gres porcelánico"
+  },
+  "Rivestimenti > Gres porcellanato > Effetto Marmo": {
+   "en": "Wall tiles > Porcelain stoneware > Marble effect",
+   "fr": "Revêtements muraux > Grès cérame > Effet marbre",
+   "de": "Wandfliesen > Feinsteinzeug > Marmoroptik",
+   "es": "Revestimientos > Gres porcelánico > Efecto mármol"
+  },
+  "Rivestimenti > Gres porcellanato > Tinta Unita": {
+   "en": "Wall tiles > Porcelain stoneware > Solid colour",
+   "fr": "Revêtements muraux > Grès cérame > Couleur unie",
+   "de": "Wandfliesen > Feinsteinzeug > Einfarbig",
+   "es": "Revestimientos > Gres porcelánico > Color liso"
+  },
+  "Rivestimenti > Moderno": {
+   "en": "Wall tiles > Modern",
+   "fr": "Revêtements muraux > Moderne",
+   "de": "Wandfliesen > Modern",
+   "es": "Revestimientos > Moderno"
+  },
+  "Rivestimenti > Moderno > Effetto Cemento": {
+   "en": "Wall tiles > Modern > Cement effect",
+   "fr": "Revêtements muraux > Moderne > Effet ciment",
+   "de": "Wandfliesen > Modern > Betonoptik",
+   "es": "Revestimientos > Moderno > Efecto cemento"
+  },
+  "Rivestimenti > Moderno > Effetto Cemento > 25x60cm": {
+   "en": "Wall tiles > Modern > Cement effect > 25x60cm",
+   "fr": "Revêtements muraux > Moderne > Effet ciment > 25x60cm",
+   "de": "Wandfliesen > Modern > Betonoptik > 25x60cm",
+   "es": "Revestimientos > Moderno > Efecto cemento > 25x60cm"
+  },
+  "Rivestimenti > Moderno > Effetto legno": {
+   "en": "Wall tiles > Modern > Wood effect",
+   "fr": "Revêtements muraux > Moderne > Effet bois",
+   "de": "Wandfliesen > Modern > Holzoptik",
+   "es": "Revestimientos > Moderno > Efecto madera"
+  },
+  "Rivestimenti > Moderno > Effetto legno > 25x60cm": {
+   "en": "Wall tiles > Modern > Wood effect > 25x60cm",
+   "fr": "Revêtements muraux > Moderne > Effet bois > 25x60cm",
+   "de": "Wandfliesen > Modern > Holzoptik > 25x60cm",
+   "es": "Revestimientos > Moderno > Efecto madera > 25x60cm"
+  },
+  "Rivestimenti > Moderno > Effetto marmo": {
+   "en": "Wall tiles > Modern > Marble effect",
+   "fr": "Revêtements muraux > Moderne > Effet marbre",
+   "de": "Wandfliesen > Modern > Marmoroptik",
+   "es": "Revestimientos > Moderno > Efecto mármol"
+  },
+  "Rivestimenti > Moderno > Effetto marmo > 20x60cm": {
+   "en": "Wall tiles > Modern > Marble effect > 20x60cm",
+   "fr": "Revêtements muraux > Moderne > Effet marbre > 20x60cm",
+   "de": "Wandfliesen > Modern > Marmoroptik > 20x60cm",
+   "es": "Revestimientos > Moderno > Efecto mármol > 20x60cm"
+  },
+  "Rivestimenti > Moderno > Effetto pietra": {
+   "en": "Wall tiles > Modern > Stone effect",
+   "fr": "Revêtements muraux > Moderne > Effet pierre",
+   "de": "Wandfliesen > Modern > Steinoptik",
+   "es": "Revestimientos > Moderno > Efecto piedra"
+  },
+  "Rivestimenti > Moderno > Effetto pietra > 25x60cm": {
+   "en": "Wall tiles > Modern > Stone effect > 25x60cm",
+   "fr": "Revêtements muraux > Moderne > Effet pierre > 25x60cm",
+   "de": "Wandfliesen > Modern > Steinoptik > 25x60cm",
+   "es": "Revestimientos > Moderno > Efecto piedra > 25x60cm"
+  },
+  "Rivestimenti > Moderno > Tinta unita": {
+   "en": "Wall tiles > Modern > Solid colour",
+   "fr": "Revêtements muraux > Moderne > Couleur unie",
+   "de": "Wandfliesen > Modern > Einfarbig",
+   "es": "Revestimientos > Moderno > Color liso"
+  },
+  "Rivestimenti > Moderno > Tinta unita > 20x20cm": {
+   "en": "Wall tiles > Modern > Solid colour > 20x20cm",
+   "fr": "Revêtements muraux > Moderne > Couleur unie > 20x20cm",
+   "de": "Wandfliesen > Modern > Einfarbig > 20x20cm",
+   "es": "Revestimientos > Moderno > Color liso > 20x20cm"
+  },
+  "Rivestimenti > Mosaici": {
+   "en": "Wall tiles > Mosaics",
+   "fr": "Revêtements muraux > Mosaïques",
+   "de": "Wandfliesen > Mosaike",
+   "es": "Revestimientos > Mosaicos"
+  }
+ }
+}

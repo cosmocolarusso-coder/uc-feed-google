@@ -130,7 +130,7 @@ ESPORTA = '''{ products(query: "status:active") { edges { node {
   sped: metafield(namespace: "uc_scheda", key: "profilo_sped") { value }
   gf: metafield(namespace: "uc_scheda", key: "giacenza_fornitore") { value }
   media(first: 40) { edges { node { alt preview { image { url width height } } } } }
-  variants { edges { node { id sku price compareAtPrice inventoryQuantity inventoryPolicy barcode image { url width height } selectedOptions { value }
+  variants { edges { node { id sku price compareAtPrice inventoryQuantity inventoryPolicy barcode image { url width height } selectedOptions { name value }
     um: unitPriceMeasurement { quantityUnit }
     gv: metafield(namespace: "uc_scheda", key: "giorni_consegna") { value }
     propria: metafield(namespace: "uc_fornitore", key: "propria") { value }
@@ -229,6 +229,98 @@ def percorsi(lingue):
         log(l, len(d), 'percorsi salvati')
 
 
+# [CHG-1535.12] tipo di prodotto (product_type) anche dove il vecchio sito non lo dava: due righe su tre erano vuote.
+# Chi ce l'ha gia' in percorsi-<l>.json.gz non cambia. custom_label_1 e categoria Google restano quelle di prima:
+# le usano promozioni e campagne. Tabella in seed/tipi.json (categoria del sito -> percorso, nomi nelle cinque lingue).
+TIPI = json.loads((SEED / 'tipi.json').read_text(encoding='utf-8')) if (SEED / 'tipi.json').exists() else None
+_TIPO = {}
+
+
+def tipo_mancante(p, l, perc):
+    """1) la categoria piu' precisa (sd-cat-<n>); 2) il percorso delle altre finiture della stessa scheda; 3) l'etichetta dei ricambi;
+    4) la voce del menu (uc-m-<voce>)."""
+    if not TIPI:
+        return ''
+    k = (p['id'], l)
+    if k in _TIPO:
+        return _TIPO[k]
+    nome = lambda it: it if l == 'it' or not it else TIPI['nomi'].get(it, {}).get(l, '')
+    tag = p.get('tags') or []
+    cat = [TIPI['categorie'][x[7:]] for x in tag if x.startswith('sd-cat-') and x[7:] in TIPI['categorie']]
+    t = nome(max(cat, key=lambda c: (c.count(' > '), c))) if cat else ''
+    if not t:
+        conta = {}
+        for x in p.get('_var') or []:
+            s = perc.get(codice(x['sku'], perc)) if x.get('sku') else None
+            if s and s[0]:
+                conta[s[0]] = conta.get(s[0], 0) + 1
+        t = max(conta, key=lambda c: (conta[c], c.count(' > '), c)) if conta else ''
+    if not t:
+        if p['title'].lower().startswith('set '):   # «Set vaso WC + bidet + sedile» sta nel menu dei sedili, ma e' un sanitario
+            tag = [x for x in tag if x != 'uc-m-san-sedili']
+        t = nome(next((v for e, v in TIPI['etichette'].items() if e in tag), '') or next((v for m, v in TIPI['menu'] if 'uc-m-' + m in tag), ''))
+    _TIPO[k] = t
+    return t
+
+
+def tipo_da_muro(p, l, pt):
+    """«Rivestimento in pasta bianca» e' solo da parete, ma 634 righe stavano sotto «Pavimenti > Gres porcellanato»."""
+    if not TIPI or not p['title'].lower().startswith('rivestimento in pasta bianca') or pt.split(' > ')[0] != (TIPI['nomi']['Pavimenti'].get(l) or 'Pavimenti'):
+        return pt
+    cat = [TIPI['categorie'][x[7:]] for x in p.get('tags') or [] if x.startswith('sd-cat-') and x[7:] in TIPI['categorie']]
+    cat = [x for x in cat if x.startswith('Rivestimenti')] or ['Rivestimenti > Moderno']
+    it = max(cat, key=lambda c: (c.count(' > '), c))
+    return it if l == 'it' else TIPI['nomi'].get(it, {}).get(l) or pt
+
+
+# [CHG-1535.12] Salgar: una riga per finitura, come Gessi, Bellosta e Hatria. Nei cataloghi esteri i nomi delle finiture sono quelli
+# gia' tradotti sul sito: prima uscivano in italiano («Cromo satinato» nel catalogo tedesco, 113.000 righe di Bellosta).
+FINITURE_DI = ('Salgar', 'Bellosta', 'Hatria', 'Gessi', 'Raimondi')   # ('Salgar',) = le altre marche come prima
+FINITURE = {}   # {lingua: {marca: {valore italiano: traduzione}}}
+
+
+def leggi_finiture(sp, prod, lingue):
+    """Ogni valore si legge una volta sola, da una scheda che ce l'ha: circa 130 schede, non 6.000."""
+    visti, scelte = {m: set() for m in FINITURE_DI}, []
+    for p in prod.values():
+        if p.get('vendor') in visti:
+            val = {o['value'] for x in p['_var'] for o in (x.get('selectedOptions') or [])}
+            if val - visti[p['vendor']]:
+                scelte.append(p['id'])
+                visti[p['vendor']] |= val
+    out = {l: {m: {} for m in FINITURE_DI} for l in lingue}
+    tr = ' '.join(f'{l}: translations(locale: "{LOCALE[l]}") {{ key value }}' for l in lingue)
+    q = 'query($i:[ID!]!){nodes(ids:$i){... on Product{vendor options{optionValues{name %s}}}}}' % tr
+    for i in range(0, len(scelte) if lingue else 0, 25):
+        for n in sp.gql(q, {'i': scelte[i:i + 25]})['nodes']:
+            for v in (v for o in n['options'] for v in o['optionValues']):
+                for l in lingue:
+                    t = next((x['value'] for x in v[l] if x['key'] == 'name'), None)
+                    if t:
+                        out[l][n['vendor']][v['name']] = t
+    return out
+
+
+# [CHG-1535.12] «33-7312/P/E» (finitura 33 di Bellosta) diventava «33», codice di un vecchio lavabo: 2.758 finiture risultavano doppie e
+# restavano fuori dal catalogo. Un codice accorciato vale solo se viene da una scheda sola e non e' gia' il codice di un'altra.
+CONDIVISI = set()
+
+
+def trova_condivisi(prod, perc):
+    CONDIVISI.clear()
+    da, propri = {}, {}
+    for p in prod.values():
+        for x in p.get('_var') or []:
+            s = x.get('sku')
+            if s:
+                propri.setdefault(s, set()).add(p['id'])
+                c = codice(s, perc)
+                if c != s:
+                    da.setdefault(c, set()).add(p['id'])
+    CONDIVISI.update(c for c, i in da.items() if len(i) > 1 or propri.get(c, set()) - i)
+    return len(CONDIVISI)
+
+
 def variante(p):
     # un solo item per prodotto, come Storeden: la variante più economica (il prezzo «da» del modello)
     vv = [v for v in p['_var'] if v.get('sku') and not re.search(r'[_-]sample$', v['sku'], re.I)]
@@ -243,10 +335,10 @@ def codice(sku, perc):
         return sku
     pezzi = sku.split('-')
     for n in range(len(pezzi) - 1, 0, -1):
-        if '-'.join(pezzi[:n]) in perc:
+        if '-'.join(pezzi[:n]) in perc and '-'.join(pezzi[:n]) not in CONDIVISI:   # [CHG-1535.12]
             return '-'.join(pezzi[:n])
     m = re.match(r'^(.+?)(?:DX|SX|[RL]|/\w+)$', sku)   # lato attaccato al codice (099.200.100R) o finitura (AN-030/01)
-    if m and m.group(1) in perc:
+    if m and m.group(1) in perc and m.group(1) not in CONDIVISI:
         return m.group(1)
     return sku
 
@@ -356,11 +448,19 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
     cod = codice(v['sku'], perc)
     pt, cl1, gcat = perc.get(cod, ['', '', ''])
     gcat = gcat or categoria_google(p['title'], pt)
+    pt = pt or tipo_mancante(p, l, perc)   # [CHG-1535.12] dopo la categoria Google, che resta quella di prima
+    pt = tipo_da_muro(p, l, pt)
     brand = pulisci_brand(p.get('vendor'))
     img = [u.split('?')[0] for u in p['_media']]
     link = f"{dominio}/products/{p['handle']}"
     if gruppo:   # [CHG-1113] prodotto con le finiture unite: un item per variante, raggruppati
-        fin = ' / '.join(o['value'] for o in (v.get('selectedOptions') or []) if o.get('value') != 'Default Title')
+        opz = [(o.get('name'), o['value']) for o in (v.get('selectedOptions') or []) if o.get('value') != 'Default Title']
+        nomi = FINITURE.get(l, {}).get(p.get('vendor'), {})
+        opz = [(n, nomi.get(x, x)) for n, x in opz]   # [CHG-1535.12] nella lingua del catalogo
+        misura = ''
+        if gruppo.startswith('SAL-'):   # colore e misura in due campi
+            misura = ' / '.join(x for n, x in opz if n not in ('Finitura', 'Materiale'))
+        fin = ' / '.join(x for _, x in opz)
         if fin: titolo = f'{titolo}, {fin}'
         link += '?variant=' + v['id'].split('/')[-1]
         vi = ((v.get('image') or {}).get('url') or '').split('?')[0]
@@ -372,7 +472,11 @@ def item(p, v, l, tr, perc, oggi, gruppo=None):
          ('g:link', link), ('g:image_link', img[0])]
     if gruppo:
         c.append(('g:item_group_id', gruppo))
-        if fin: c.append(('g:color', fin[:100]))
+        if misura:
+            colore = ' / '.join(x for n, x in opz if n in ('Finitura', 'Materiale'))
+            c += [('g:color', colore[:100])] if colore else []
+            c.append(('g:size', misura[:100]))
+        elif fin: c.append(('g:color', fin[:100]))
     c += [('g:additional_image_link', i) for i in img[1:11]]
     c += [('g:condition', 'new'), ('g:availability', disp)]
     gest = gestione_chiusura(oggi)   # [CHG-1284.8] dal 19/12 al 6/1: tempi di gestione fino alla riapertura
@@ -546,11 +650,17 @@ def main():
     estere = [l for l in lingue if l != 'it']
     tr = traduzioni(sp, list(prod), estere) if estere else {}
     log('traduzioni', {l: len(tr[l]) for l in estere})
+    try:   # [CHG-1535.12] se le traduzioni non si leggono i cataloghi escono lo stesso, con le finiture in italiano come prima
+        FINITURE.update(leggi_finiture(sp, prod, estere))
+    except Exception as e:
+        log('finiture non tradotte:', str(e)[:300])
+    log('finiture tradotte', {l: {m: len(y) for m, y in x.items()} for l, x in FINITURE.items()})
     oggi = datetime.date.today()
     rapporto = {'data': str(oggi), 'prodotti_attivi': len(prod), 'lingue': {}}
     for l in lingue:
         f = SEED / f'percorsi-{l}.json.gz'
         perc = json.load(gzip.open(f, 'rt', encoding='utf-8')) if f.exists() else {}
+        log(l, 'codici che non si accorciano', trova_condivisi(prod, perc))   # [CHG-1535.12]
         items, motivi, visti = [], {}, set()
         coda = []
         for p in prod.values():
@@ -566,6 +676,9 @@ def main():
             elif 'uc-unito-raimondi-2026-12-03' in p.get('tags', []):   # [CHG-1297] Raimondi unite (CHG-1292.5): un item per misura, gruppo = scheda
                 vv = [x for x in p['_var'] if x.get('sku') and not re.search(r'[_-]sample$', x['sku'], re.I)]
                 coda += [(p, x, 'RAI-' + p['id'].split('/')[-1]) for x in vv]
+            elif (p.get('vendor') or '').strip().lower() == 'salgar' and len([x for x in p['_var'] if x.get('sku')]) > 1:   # [CHG-1535.12] un item per finitura
+                vv = [x for x in p['_var'] if x.get('sku') and not re.search(r'[_-]sample$', x['sku'], re.I)]
+                coda += [(p, x, 'SAL-' + p['id'].split('/')[-1]) for x in vv]
             else:
                 coda.append((p, variante(p), None))
         for p, v, gruppo in coda:
