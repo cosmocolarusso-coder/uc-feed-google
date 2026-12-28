@@ -128,6 +128,7 @@ ESPORTA = '''{ products(query: "status:active") { edges { node {
   mt: metafield(namespace: "uc_scheda", key: "metri_scatola") { value }
   giorni: metafield(namespace: "uc_scheda", key: "giorni_consegna") { value }
   sped: metafield(namespace: "uc_scheda", key: "profilo_sped") { value }
+  pv: metafield(namespace: "uc_scheda", key: "su_preventivo") { value }
   gf: metafield(namespace: "uc_scheda", key: "giacenza_fornitore") { value }
   media(first: 40) { edges { node { alt preview { image { url width height } } } } }
   variants { edges { node { id sku price compareAtPrice inventoryQuantity inventoryPolicy barcode image { url width height } selectedOptions { name value }
@@ -407,6 +408,8 @@ def escluso(p, v):
         return 'senza codice'
     if re.match(r'campion[ei]\b', p['title'], re.I) or 'campione' in [t.lower() for t in p.get('tags', [])]:
         return 'campione'
+    if (p.get('pv') or {}).get('value') == 'true':   # [CHG-1563.4] oltre 150 cm: si ordina solo con un preventivo
+        return 'su preventivo'
     if not p['_media']:
         return 'senza immagine'
     if not float(v.get('price') or 0) > 0:
