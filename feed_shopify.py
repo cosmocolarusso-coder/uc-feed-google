@@ -627,7 +627,10 @@ def scrivi(l, items):
     meta = lambda i: q.sub(r'<g:quantity_to_sell_on_facebook>\1</g:quantity_to_sell_on_facebook>',  # noqa: E731
                            meta_disp.sub(lambda m: f'<g:availability>{meta_val[m.group(1)]}</g:availability>', i))
     et3 = re.compile(r'<g:custom_label_3>[^<]*</g:custom_label_3>')   # [CHG-1567] solo per Meta: prezzo da mostrare negli annunci
-    meta_p = lambda i: et3.sub(lambda m: f'<g:custom_label_3>{prezzo_meta(i, l)}</g:custom_label_3>', meta(i))  # noqa: E731
+    # [CHG-1569.1] lo stesso testo anche nella descrizione breve: all'estero Meta negli annunci non traduce le etichette (provato il 30/12/2026)
+    def meta_p(i):
+        v = prezzo_meta(i, l)
+        return et3.sub(lambda m: f'<g:custom_label_3>{v}</g:custom_label_3><g:short_description>{v}</g:short_description>', meta(i))
     for nome, righe in ((f'feed-{l}.xml.gz', [q.sub('', i) for i in items]), (f'feed-meta-{l}.xml.gz', [meta_p(i) for i in items])):
         with gzip.open(OUT / nome, 'wt', encoding='utf-8', compresslevel=6) as f:
             f.write(testa)
